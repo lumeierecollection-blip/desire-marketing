@@ -1,19 +1,23 @@
 """Three catalogue-email designs modelled on the 'Best Lamps' reference: Jinja (data) -> MJML -> responsive HTML + text fallback -> previews."""
 import subprocess
+import sys
+
+from PIL import Image, ImageDraw
 
 from jinja2 import Environment, FileSystemLoader
 
 from common import FIVE_NOTE, ROOT, catalog, prices, products, shoot
 
 LINKS = {
-    "web": "#view-in-browser-link-tbc",
     "whatsapp": "https://wa.me/27823076759",
     "quote": "https://wa.me/27823076759?text=Quotation%20request",
     "enquiry": "https://wa.me/27823076759?text=Individual%20purchase%20enquiry",
     "facebook": "https://www.facebook.com/share/1ADKwgRQQB/",
-    "instagram": "https://instagram.com/INSTAGRAM_HANDLE_TBC",
-    "linkedin": "https://linkedin.com/company/LINKEDIN_PAGE_TBC",
 }
+REASON = "Hi there, we are reaching out to guesthouses and B&Bs in Pretoria, where cleaning supplies are a steady monthly cost, to share a product range with simple bulk pricing."
+HOSTED = "https://raw.githubusercontent.com/lumeierecollection-blip/desire-marketing/main/docs/email-assets/"
+BRAND_DESC = "Desire makes affordable, bleach-free home-care products that are tough on stains and gentle on skin, with a fresh scent you will notice."
+BASIS = "We are contacting you because we believe our cleaning products could be useful to your business. This is a one-off introduction, sent in good faith."
 THEMES = [
     ("A", "lamps-replica", dict(hero="side", outer="#ffffff", page="#ffffff", ink="#111111", mute="#666666", line="#eeeeee", btn="#000000",
                                 btn_text="#ffffff", soft="#f3f3f3", accent="#111111", accent_text="#ffffff", footer="#000000", icon="black", card="slate")),
@@ -26,30 +30,44 @@ THEMES = [
 
 def text_fallback(px, b, prods):
     lines = [f"{b['name']} - cleaning products", "", "Hello [Recipient name],", "",
-             "[Short brand description to be supplied]. [Reason for contacting this recipient - personalised per recipient].", "", "PRODUCTS"]
+             f"{REASON}", "", f"{BRAND_DESC}", "", "PRODUCTS"]
     lines += [f"- {p['line']} {p['name']} ({p['format']}, {p['size']}): {p['description']} - {px['single']}" for p in prods]
     lines += ["", "PRICING OPTIONS", f"Single bottle: {px['single']}", f"BOX OF 12 - {px['box']}",
               f"{px['box_unit']} per bottle when purchasing a box of 12. Save {px['save']} compared with individual purchases.",
               f"5 LITRE - {px['litre']} {FIVE_NOTE}", "", f"Request a bulk quote: {LINKS['quote']}", f"Individual purchases: {LINKS['enquiry']}", "",
               f"{b['name']} - [Physical address] - Pretoria, Gauteng - {b['email']} - WhatsApp {b['whatsapp']}",
-              "You are receiving this message because [basis for contact - to be confirmed before any sending]. To stop receiving messages from us, reply STOP."]
+              f"{BASIS} To stop receiving messages from us, reply STOP."]
     return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
     env = Environment(loader=FileSystemLoader(ROOT / "templates/emails"), autoescape=False)
     px, prods, b = prices(), products(), catalog["business"]
+    assets_out = ROOT / "out/email-assets"
+    assets_out.mkdir(parents=True, exist_ok=True)
+    logo = Image.open(ROOT / "assets/logo-from-label.png").convert("RGBA").resize((520, 480), Image.LANCZOS)
+    mask = Image.new("L", logo.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, *logo.size), radius=36, fill=255)
+    logo.putalpha(mask)
+    logo.save(assets_out / "logo.png")
     mj_dir, out = ROOT / "out/emails-mjml", ROOT / "out/emails"
     mj_dir.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     jobs = []
+    hosted = "--hosted" in sys.argv
+    only = [a for a in sys.argv[1:] if a != "--hosted"]
+    IMG = HOSTED if hosted else "../email-assets/"
     for key, label, t in THEMES:
-        src = env.get_template("catalogue.mjml.j2").render(t=t, px=px, b=b, products=prods, links=LINKS, five_note=FIVE_NOTE, img="../email-assets/")
+        if only and key not in only:
+            continue
+        src = env.get_template("catalogue.mjml.j2").render(reason=REASON, brand_desc=BRAND_DESC, basis=BASIS, t=t, px=px, b=b, products=prods, links=LINKS, five_note=FIVE_NOTE, img=IMG)
         mj = mj_dir / f"{key}-{label}.mjml"
         mj.write_text(src, encoding="utf-8")
-        html = out / f"{key}-{label}.html"
+        html = out / f"{key}-{label}{'-hosted' if hosted else ''}.html"
         subprocess.run(f'npx mjml "{mj}" -o "{html}"', shell=True, check=True, cwd=ROOT)
         (out / f"{key}-{label}.txt").write_text(text_fallback(px, b, prods), encoding="utf-8")
-        jobs.append({"html": str(html), "png": str(out / f"{key}-desktop.png"), "width": 700})
-        jobs.append({"html": str(html), "png": str(out / f"{key}-mobile.png"), "width": 390})
-    shoot(jobs, "emails")
+        if not hosted:
+            jobs.append({"html": str(html), "png": str(out / f"{key}-desktop.png"), "width": 700})
+            jobs.append({"html": str(html), "png": str(out / f"{key}-mobile.png"), "width": 390})
+    if jobs:
+        shoot(jobs, "emails")

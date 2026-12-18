@@ -12,22 +12,19 @@
 <mj-body background-color="{{ t.outer }}" width="640px">
 
   <mj-section background-color="{{ t.page }}" padding="16px 40px 0">
-    <mj-column width="60%" vertical-align="middle">
+    <mj-column vertical-align="middle">
       <mj-social mode="horizontal" align="left" padding="0" icon-size="20px">
-        {% for n in ['facebook','instagram','linkedin','whatsapp'] %}
+        {% for n in ['facebook','whatsapp'] %}
         <mj-social-element src="{{ img }}icon-{{ n }}-{{ t.icon }}.png" href="{{ links[n] }}" alt="{{ n|capitalize }}" background-color="transparent" padding="0 12px 0 0" icon-padding="0" />
         {% endfor %}
       </mj-social>
-    </mj-column>
-    <mj-column width="40%" vertical-align="middle">
-      <mj-text css-class="vib" align="right" font-size="11px" padding="0"><a href="{{ links.web }}">View in browser</a></mj-text>
     </mj-column>
   </mj-section>
 
   <mj-section background-color="{{ t.page }}" padding="26px 40px 0">
     <mj-column>
-      <mj-text font-size="22px" font-weight="800" padding="0">{{ b.name }}</mj-text>
-      <mj-text font-size="11px" color="{{ t.mute }}" padding="2px 0 0">[Business logo placeholder]</mj-text>
+      <mj-image src="{{ img }}logo.png" alt="{{ b.name|upper }}" width="86px" align="left" padding="0" />
+      
     </mj-column>
   </mj-section>
 
@@ -35,7 +32,7 @@
   <mj-section background-color="{{ t.page }}" padding="30px 40px 10px">
     <mj-column width="50%" vertical-align="middle">
       <mj-text font-size="26px" line-height="1.25" padding="0 0 10px"><b>{{ products[0].line }}</b> cleaning products for your home</mj-text>
-      <mj-text font-size="12px" color="{{ t.mute }}" padding="0 0 16px">[Short brand description to be supplied]. [Reason for contacting this recipient &ndash; personalised per recipient].</mj-text>
+      <mj-text font-size="12px" color="{{ t.mute }}" padding="0 0 16px">{{ reason }} {{ brand_desc }}</mj-text>
       <mj-button href="{{ links.quote }}" align="left" padding="0">REQUEST A QUOTE &rarr;</mj-button>
     </mj-column>
     <mj-column width="50%" vertical-align="middle">
@@ -51,7 +48,7 @@
   <mj-section background-color="{{ t.page }}" padding="26px 40px 6px">
     <mj-column>
       <mj-text align="center" font-size="26px" line-height="1.25" padding="0 0 8px"><b>{{ products[0].line }}</b> cleaning products for your home</mj-text>
-      <mj-text align="center" font-size="12px" color="{{ t.mute }}" padding="0 30px 16px">[Short brand description to be supplied]. [Reason for contacting this recipient &ndash; personalised per recipient].</mj-text>
+      <mj-text align="center" font-size="12px" color="{{ t.mute }}" padding="0 30px 16px">{{ reason }} {{ brand_desc }}</mj-text>
       <mj-button href="{{ links.quote }}" padding="0">REQUEST A QUOTE &rarr;</mj-button>
     </mj-column>
   </mj-section>
@@ -108,12 +105,12 @@
     <mj-section background-color="{{ t.footer }}" border-radius="12px" padding="22px 24px 20px">
       <mj-column>
         <mj-social mode="horizontal" align="center" padding="0 0 12px" icon-size="20px">
-          {% for n in ['facebook','instagram','linkedin','whatsapp'] %}
+          {% for n in ['facebook','whatsapp'] %}
           <mj-social-element src="{{ img }}icon-{{ n }}-white.png" href="{{ links[n] }}" alt="{{ n|capitalize }}" background-color="transparent" padding="0 8px" icon-padding="0" />
           {% endfor %}
         </mj-social>
         <mj-text align="center" color="#ffffff" font-size="11px" line-height="1.6" padding="0 0 8px">{{ b.name }} &middot; [Physical address] &middot; Pretoria, Gauteng<br>{{ b.email }} &middot; WhatsApp {{ b.whatsapp }}</mj-text>
-        <mj-text align="center" color="#c9c9c9" font-size="10px" line-height="1.6" padding="0">You are receiving this message because [basis for contact &ndash; to be confirmed before any sending]. This is a marketing message from {{ b.name }}. To stop receiving messages from us, reply STOP or use [opt-out link placeholder].</mj-text>
+        <mj-text align="center" color="#c9c9c9" font-size="10px" line-height="1.6" padding="0">{{ basis }} This is a marketing message from {{ b.name }}. To stop receiving messages from us, simply reply STOP.</mj-text>
       </mj-column>
     </mj-section>
   </mj-wrapper>

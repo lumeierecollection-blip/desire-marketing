@@ -1,11 +1,11 @@
 {
   "brand_on_label": "DESIRE",
-  "business": {"name": "Desire", "whatsapp": "+27 82 307 6759", "whatsapp_digits": "27823076759", "amazon": "https://www.amazon.co.za/dp/B0HT8WNNPQ", "email": "[Business email]", "facebook": "https://www.facebook.com/share/1ADKwgRQQB/", "instagram": "[Instagram link]", "linkedin": "[LinkedIn link]"},
+  "business": {"name": "Desire", "whatsapp": "+27 82 307 6759", "whatsapp_digits": "27823076759", "amazon": "https://www.amazon.co.za/dp/B0HT8WNNPQ", "email": "Desiredetergents@gmail.com", "facebook": "https://www.facebook.com/share/1ADKwgRQQB/"},
   "products": [
     {"id": "soft-touch", "name": "Soft Touch", "line": "Desire", "photo": "soft-touch-750ml.jpg", "size": "750 ml", "format": "Trigger spray",
-     "label_text": ["NEW"], "description": "[Product description to be supplied]"},
+     "label_text": ["NEW"], "description": "Bleach-free stain remover for hard, old stains. Gentle on skin, with a really nice scent. Works on multiple surfaces."},
     {"id": "multipurpose", "name": "Multipurpose Cleaner", "line": "Desire", "photo": "multipurpose-cleaner.jpg", "size": "750 ml", "format": "Bottle",
-     "label_text": ["Fresh Scent"], "description": "[Product description to be supplied]"}
+     "label_text": ["Fresh Scent"], "description": "Fresh-scented everyday cleaner for carpets, floors, surfaces and seats."}
   ],
   "five_litre_product": {"id": "multipurpose-5l", "name": "Multipurpose Cleaner", "line": "Desire", "photo": "multipurpose-5l.png", "size": "5 L", "format": "Container", "label_text": ["Fresh Scent"],
     "uses": ["carpets", "floors", "surfaces", "seats"]}
