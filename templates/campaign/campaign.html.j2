@@ -5,7 +5,8 @@
 :root{--m:#7a1627;--m2:#5e0f1d;--c:#d9de9b;--w:#fbf7e8;--g:#2f6b34}
 body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Mulish',sans-serif}
 .abs{position:absolute}
-.logo{z-index:5;position:absolute;top:44px;left:0;width:100%;text-align:center;font-weight:800;font-size:30px;letter-spacing:2px}
+.logo{z-index:5;position:absolute;top:26px;left:50%;transform:translateX(-50%);height:104px;border-radius:26px;box-shadow:0 8px 20px rgba(25,0,8,.35)}
+.foot{position:absolute;left:0;top:1292px;width:100%;text-align:center;font-weight:700;font-size:22px;letter-spacing:1.5px}
 .panel{position:absolute;border-radius:96px}
 .pill{position:absolute;border-radius:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:30px;line-height:1.3;padding:0 40px}
 h1,h2{font-family:'Playfair Display',serif;font-weight:900;line-height:1.02}
@@ -14,6 +15,131 @@ h1,h2{font-family:'Playfair Display',serif;font-weight:900;line-height:1.02}
 .grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.22;pointer-events:none}
 {% if tile in ['T1','T3','T5','T7','T9'] %}
 body{background:var(--m);color:var(--w)}
+{% elif tile == 'H' %}
+body{background:#b9d0a2;color:#1d3a22}
+{% else %}
+body{background:var(--c);color:var(--m)}
+{% endif %}
+</style></head><body>
+{% macro bottle(cx,cy,h,rot) -%}
+<img class="abs" src="{{ p.cutout }}" alt="{{ p.line }} {{ p.name }}" style="left:{{ cx }}px;top:{{ cy }}px;height:{{ h }}px;transform:translate(-50%,-50%) rotate({{ rot }}deg);filter:drop-shadow(0 30px 28px rgba(25,0,8,.4))">
+{%- endmacro %}
+{% macro leaf(name,cx,cy,h,rot,flip=1) -%}
+<img class="abs" src="../../assets/leaf/{{ name }}.png" style="left:{{ cx + 46 }}px;top:{{ cy + 56 }}px;height:{{ h }}px;transform:translate(-50%,-50%) rotate({{ rot }}deg) scaleX({{ flip }});filter:brightness(0) blur(18px);opacity:.3">
+<img class="abs" src="../../assets/leaf/{{ name }}.png" alt="" style="left:{{ cx }}px;top:{{ cy }}px;height:{{ h }}px;transform:translate(-50%,-50%) rotate({{ rot }}deg) scaleX({{ flip }});filter:drop-shadow(0 16px 14px rgba(20,20,5,.35))">
+{%- endmacro %}
+
+{% macro logo() -%}
+<img class="logo" src="../../assets/logo-from-label.png" alt="DESIRE logo">
+{%- endmacro %}
+{% if tile == 'T1' %}
+{{ logo() }}
+<div class="panel" style="left:140px;top:170px;width:800px;height:880px;background:var(--c)"></div>
+<h2 class="abs" style="left:140px;top:210px;width:800px;text-align:center;font-size:62px;letter-spacing:1px;color:var(--m)">DESIRE<br>AT A GLANCE</h2>
+<div class="pill" style="left:200px;top:410px;width:680px;height:110px;background:var(--m);color:var(--w)">Fresh Scent</div>
+<div class="pill" style="left:200px;top:545px;width:680px;height:110px;background:var(--m);color:var(--w)">Multipurpose Cleaner</div>
+<div class="pill" style="left:200px;top:680px;width:680px;height:110px;background:var(--m);color:var(--w)">Available in Individual Bottles</div>
+<div class="txt" style="left:200px;top:830px;width:680px;text-align:center;font-style:italic;color:var(--m)">A practical cleaning essential for your everyday routine.</div>
+{{ bottle(560,1120,820,-90) }}
+<div class="foot" style="color:var(--c)">DESIRE &mdash; Multipurpose Cleaning Products</div>
+
+{% elif tile == 'T2' %}
+{{ logo() }}
+<div class="ring" style="left:-160px;top:190px;width:1300px;height:620px;border-width:46px;border-color:var(--m);transform:rotate(-14deg)"></div>
+{{ bottle(540,440,640,-84) }}
+<div class="panel" style="left:110px;top:740px;width:860px;height:540px;background:var(--m)"></div>
+<h2 class="abs" style="left:110px;top:775px;width:860px;text-align:center;font-size:68px;letter-spacing:1px;color:var(--c)">A FRESHER WAY<br>TO CLEAN</h2>
+<div class="abs" style="left:150px;top:945px;width:780px;text-align:center;font-weight:800;font-size:34px;color:var(--w)">DESIRE Multipurpose Cleaner</div>
+<div class="txt" style="left:190px;top:1010px;width:700px;text-align:center;color:var(--w)">Bring a fresh-scented touch to your everyday cleaning routine.</div>
+<div class="abs" style="left:150px;top:1160px;width:780px;text-align:center;font-weight:700;font-size:23px;letter-spacing:1px;color:var(--c)">Available for individual and bulk purchases.</div>
+
+{% elif tile == 'T3' %}
+{{ logo() }}
+<div class="abs" style="inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 24px,rgba(255,255,255,0) 24px 48px)"></div>
+{{ leaf('fern',780,900,1000,-8) }}
+<h1 class="abs" style="left:70px;top:190px;font-size:76px;letter-spacing:1px;color:var(--c)">A FRESH<br>TOUCH FOR<br>YOUR<br>HOME</h1>
+<div class="abs" style="left:70px;top:560px;width:560px;font-weight:800;font-size:32px;line-height:1.25;color:var(--c)">DESIRE Multipurpose Cleaner</div>
+<div class="txt" style="left:70px;top:660px;width:520px;color:var(--w)">Make DESIRE part of your everyday home-cleaning routine.</div>
+<div class="abs" style="left:70px;top:830px;width:560px;font-weight:700;font-size:22px;letter-spacing:2px;color:var(--c)">Fresh Scent | Multipurpose Cleaner</div>
+{{ bottle(830,980,860,6) }}
+
+{% elif tile == 'T4' %}
+{{ logo() }}
+<div class="ring" style="left:410px;top:380px;width:820px;height:820px;border-width:44px;border-color:var(--m)"></div>
+<h1 class="abs" style="left:56px;top:170px;font-size:80px;line-height:1.03;letter-spacing:1px;color:var(--m)">EVERYDAY<br>CLEANING.<br>GREAT<br>VALUE.</h1>
+<div class="abs" style="left:56px;top:530px;width:540px;font-weight:800;font-size:30px;color:var(--m)">DESIRE Multipurpose Cleaner</div>
+<div class="pill" style="left:56px;top:600px;width:460px;height:84px;background:var(--m);color:var(--w);font-size:26px">Fresh Scent</div>
+<div class="pill" style="left:56px;top:704px;width:460px;height:84px;background:var(--m);color:var(--w);font-size:26px">Multipurpose Cleaner</div>
+<div class="pill" style="left:56px;top:830px;width:520px;height:120px;background:var(--m);color:var(--c);font-size:40px;font-weight:800">{{ px.single }} PER BOTTLE</div>
+<div class="txt" style="left:56px;top:985px;width:520px;color:var(--m)">Available individually or in boxes of 12.</div>
+{{ leaf('eucalyptus',200,1250,340,24) }}
+{{ bottle(810,790,900,0) }}
+
+{% elif tile == 'T5' %}
+{{ logo() }}
+<div class="panel" style="left:70px;top:170px;width:940px;height:300px;background:#fff;border-radius:80px"></div>
+<h1 class="abs" style="left:350px;top:200px;width:620px;font-size:54px;line-height:1.1;letter-spacing:1px;color:var(--m)">MORE VALUE<br>WHEN YOU BUY<br>IN BULK</h1>
+<div class="panel" style="left:330px;top:510px;width:680px;height:730px;background:var(--c);border-radius:90px"></div>
+<div class="abs" style="left:380px;top:555px;width:580px;color:var(--m)">
+<div style="font-weight:800;font-size:38px;font-family:'Playfair Display',serif">{{ px.single }} &mdash; Individual Bottle</div>
+<div style="margin-top:26px;font-weight:800;font-size:36px;letter-spacing:1px">BOX OF 12 &mdash; {{ px.box }}</div>
+<div class="txt" style="position:static;margin-top:6px;font-size:28px">{{ px.box_unit }} per bottle when buying a box.</div>
+<div style="margin-top:22px;background:var(--m);color:var(--c);border-radius:44px;padding:18px 20px;text-align:center;font-family:'Playfair Display',serif;font-weight:900;font-size:54px">SAVE {{ px.save }}</div>
+<div class="txt" style="position:static;margin-top:14px;font-size:24px;text-align:center">{{ px.box_normal }} individually &middot; {{ px.box }} as a box</div>
+<div style="margin-top:26px;font-weight:800;font-size:30px;letter-spacing:1px">5-LITRE CONTAINER &mdash; {{ px.litre }}</div></div>
+{{ bottle(210,830,620,22) }}
+<div class="foot" style="color:var(--c);font-size:23px">Contact us for product and bulk-purchase enquiries.</div>
+
+{% elif tile == 'T6' %}
+{{ logo() }}
+<div class="ring" style="left:-240px;top:300px;width:1500px;height:1000px;border-width:60px;border-color:var(--m);transform:rotate(-30deg)"></div>
+{{ bottle(560,800,1000,-40) }}
+<div class="panel" style="left:330px;top:150px;width:700px;height:330px;background:var(--m);border-radius:60px"></div>
+<h2 class="abs" style="left:350px;top:180px;width:660px;text-align:center;font-size:44px;line-height:1.15;letter-spacing:1px;color:var(--c)">A FRESH ADDITION<br>TO YOUR CLEANING<br>ROUTINE</h2>
+<div class="panel" style="left:40px;top:1000px;width:480px;height:290px;background:var(--m);border-radius:56px"></div>
+<div class="abs" style="left:70px;top:1030px;width:420px;font-weight:800;font-size:28px;color:var(--c)">DESIRE Multipurpose Cleaner</div>
+<div class="txt" style="left:70px;top:1095px;width:420px;font-size:25px;color:var(--w)">A multipurpose cleaner with a fresh scent.</div>
+<div class="abs" style="left:70px;top:1215px;width:420px;font-weight:700;font-size:22px;color:var(--c)">Available at {{ px.single }} per bottle.</div>
+
+{% elif tile == 'T7' %}
+{{ logo() }}
+<div class="ring" style="left:140px;top:330px;width:820px;height:820px;background:var(--c);border-width:0"></div>
+<div class="abs" style="left:150px;top:160px;width:900px;text-align:center;font-weight:800;font-size:40px;letter-spacing:4px;color:var(--c)">YOUR MULTIPURPOSE CLEANER</div>
+<h1 class="abs" style="left:64px;top:1230px;transform-origin:left top;transform:rotate(-90deg);font-size:100px;color:var(--c);white-space:nowrap">MEET DESIRE</h1>
+<div class="abs" style="left:310px;top:1060px;width:620px;height:270px;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(90,60,10,.07) 0 3px,rgba(255,255,255,.04) 3px 9px),linear-gradient(90deg,#d9c58a,#c4a965);box-shadow:0 26px 30px rgba(20,0,6,.4),inset 0 3px 0 rgba(255,255,255,.35)"></div>
+<div class="abs" style="left:360px;top:900px;width:520px;height:190px;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(90,60,10,.07) 0 3px,rgba(255,255,255,.04) 3px 9px),linear-gradient(90deg,#e5d49c,#cdb472);box-shadow:0 20px 26px rgba(20,0,6,.35),inset 0 3px 0 rgba(255,255,255,.4)"></div>
+{{ bottle(620,600,640,0) }}
+<div class="abs" style="left:310px;top:1110px;width:620px;text-align:center;font-size:32px;font-weight:800;letter-spacing:2px;color:#4a3408">FROM {{ px.single }} PER BOTTLE</div>
+<div class="abs" style="left:350px;top:1170px;width:540px;text-align:center;font-size:23px;line-height:1.35;font-weight:700;color:#4a3408">A fresh-scented cleaning product for everyday use.</div>
+<div class="abs" style="left:350px;top:1262px;width:540px;text-align:center;font-size:20px;font-weight:700;color:#4a3408">Individual and bulk purchasing available.</div>
+
+{% elif tile == 'T8' %}
+{{ logo() }}
+<div class="abs" style="left:-420px;top:830px;width:900px;height:900px;border-radius:50%;background:var(--m)"></div>
+<div class="panel" style="left:520px;top:170px;width:520px;height:300px;background:var(--m);border-radius:60px"></div>
+<h2 class="abs" style="left:520px;top:195px;width:520px;text-align:center;font-size:52px;line-height:1.08;letter-spacing:1px;color:var(--c)">STOCK UP<br>WITH DESIRE</h2>
+<div class="abs" style="left:550px;top:340px;width:460px;text-align:center;font-size:23px;line-height:1.35;font-weight:600;color:var(--w)">Choose the purchasing option that suits your needs.</div>
+<div class="pill" style="left:520px;top:500px;width:520px;height:100px;background:var(--m);color:var(--w);font-size:28px">Individual Bottle &mdash; {{ px.single }}</div>
+<div class="pill" style="left:520px;top:620px;width:520px;height:100px;background:var(--m);color:var(--w);font-size:28px">Box of 12 &mdash; {{ px.box }}</div>
+<div class="pill" style="left:520px;top:740px;width:520px;height:100px;background:var(--m);color:var(--w);font-size:28px">5-Litre Container &mdash; {{ px.litre }}</div>
+<div class="pill" style="left:520px;top:880px;width:520px;height:170px;background:var(--c);color:var(--m);border:6px solid var(--m);font-size:29px;font-weight:800;line-height:1.3">Save {{ px.save }} when purchasing a box of 12 bottles.</div>
+{{ leaf('eucalyptus',250,1190,480,-20,-1) }}
+{{ bottle(250,740,900,-20) }}
+<div class="foot" style="color:var(--m);font-size:24px;font-weight:800">Enquire about bulk purchases.</div>
+
+{% elif tile == 'T9' %}
+{{ logo() }}
+<div class="ring" style="left:-380px;top:880px;width:1400px;height:1400px;border-width:50px;border-color:var(--c)"></div>
+<div class="panel" style="left:60px;top:170px;width:600px;height:820px;background:var(--c);border-radius:100px"></div>
+<h2 class="abs" style="left:100px;top:215px;width:520px;font-size:58px;line-height:1.05;letter-spacing:1px;color:var(--m)">MAKE ROOM<br>FOR DESIRE</h2>
+<div class="abs" style="left:100px;top:360px;width:520px;font-weight:800;font-size:30px;letter-spacing:1px;color:var(--m)">MULTIPURPOSE CLEANER</div>
+<div class="abs" style="left:100px;top:420px;width:520px;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:32px;color:var(--m)">Fresh Scent. Everyday Cleaning.</div>
+<div class="txt" style="left:100px;top:540px;width:520px;font-size:25px;color:var(--m)">Available individually, in boxes of 12, and in a 5-litre container.</div>
+<div class="pill" style="left:100px;top:700px;width:520px;height:150px;background:var(--m);color:var(--c);font-size:26px;font-weight:800;border-radius:40px;padding:0 30px">GET IN TOUCH TO PLACE YOUR ORDER.</div>
+<div class="abs" style="left:100px;top:915px;width:520px;font-weight:700;font-size:20px;color:var(--m)">DESIRE &mdash; Multipurpose Cleaning Products</div>
+{{ leaf('fern',840,540,820,14) }}
+{{ bottle(800,990,880,-4) }}
+
 {% elif tile == 'H' %}
 body{background:#b9d0a2;color:#1d3a22}
 {% else %}
