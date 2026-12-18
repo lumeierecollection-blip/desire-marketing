@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Mulish:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:{{ pal.wall }}}
+.floor{position:absolute;left:0;top:1452px;width:1080px;height:468px;background:linear-gradient(180deg,{{ pal.floor }},{{ pal.floor2 }})}
+.arch{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.pod{position:absolute;left:62px;top:1276px;width:654px;height:300px;background:linear-gradient(90deg,{{ pal.pod1 }},{{ pal.pod2 }} 55%,{{ pal.pod1 }});border-radius:0 0 327px 327px / 0 0 34px 34px}
+.podtop{position:absolute;left:62px;top:1246px;width:654px;height:60px;border-radius:50%;background:{{ pal.podtop }}}
+.cast{position:absolute;left:380px;top:1540px;width:420px;height:44px;border-radius:50%;background:rgba(120,60,40,.28);filter:blur(14px)}
+.sh{position:absolute;border-radius:50%;background:rgba(60,30,20,.38);filter:blur(10px)}
+.prod{position:absolute;transform:translateX(-50%);filter:drop-shadow(0 10px 10px rgba(60,30,20,.28))}
+h1{position:absolute;top:262px;left:0;width:1080px;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:116px;line-height:1.1;color:{{ pal.ink }}}
+.sub{position:absolute;top:560px;left:0;width:1080px;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:46px;color:{{ pal.ink }}}
+.prices{position:absolute;left:0;top:1724px;width:1080px;text-align:center;font-family:'Mulish',sans-serif;color:{{ pal.ink }}}
+.prices b{display:block;font-size:30px;letter-spacing:5px;font-weight:700}
+.prices span{display:block;margin-top:12px;font-size:21px;letter-spacing:3px;font-weight:500;opacity:.85}
+.biz{position:absolute;left:0;bottom:40px;width:1080px;text-align:center;font-family:'Mulish',sans-serif;font-size:17px;letter-spacing:4px;color:{{ pal.ink }};opacity:.6}
+</style></head><body>
+<div class="floor"></div>
+<svg class="arch" viewBox="0 0 1080 1920"><path d="M378 1460V759A620 620 0 0 1 998 1379V1460Z" fill="{{ pal.arch }}"/></svg>
+<div class="pod"></div><div class="podtop"></div>
+<div class="cast"></div>
+<svg style="position:absolute;left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d8f4e"/><stop offset="1" stop-color="#2f5d36"/></linearGradient>
+<path id="leaf" d="M0 0C30-44 120-48 170 0C120 48 30 44 0 0Z"/></defs>
+<g id="L1" transform="translate(150 1250) rotate(-14)"><use href="#leaf" fill="url(#lg)"/><path d="M0 0L165 0" stroke="#e8f0d8" stroke-opacity=".35" stroke-width="2"/></g>
+<g transform="translate(1078 1650) rotate(192) scale(1.15)"><use href="#leaf" fill="url(#lg)"/><path d="M0 0L165 0" stroke="#e8f0d8" stroke-opacity=".35" stroke-width="2"/></g>
+<g transform="translate(985 1640) rotate(218) scale(.55)"><use href="#leaf" fill="url(#lg)"/></g>
+</svg>
+<div class="sh" style="left:{{ 462 - 90 }}px;top:1236px;width:180px;height:26px"></div>
+<img class="prod" style="left:462px;top:{{ 1250 - 560 }}px;height:560px" src="{{ top.cutout }}" alt="{{ top.line }} {{ top.name }}">
+<div class="sh" style="left:{{ 800 - 120 }}px;top:1572px;width:240px;height:30px"></div>
+<img class="prod" style="left:800px;top:{{ 1590 - 560 }}px;height:560px" src="{{ front.cutout }}" alt="{{ front.line }} {{ front.name }}">
+<h1>Stock up<br>and save!</h1>
+<div class="sub">Box of 12 &middot; {{ px.box_unit }} per bottle &middot; Save {{ px.save }}</div>
+<div class="prices"><b>{{ px.single }} PER BOTTLE &nbsp;&middot;&nbsp; BOX OF 12 {{ px.box }}</b><span>5 LITRE {{ px.litre }} &nbsp;{{ five_note }}</span></div>
+<div class="biz">{{ b.name|upper }}</div>
+</body></html>
