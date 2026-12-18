@@ -36,6 +36,7 @@ if __name__ == "__main__":
     run("build_campaign.py")
     run("build_infographic.py")
     run("blank_spray.py")
+    run("tint_bottle.py")
     run("build_brand.py")
     run("build_video.py")
     posts = sorted((ROOT / "out/posts").glob("*.png"))

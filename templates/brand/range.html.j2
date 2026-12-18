@@ -1,0 +1,25 @@
+{% import '_logos.j2' as L %}{% import '_label.j2' as LB %}<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+{% include '_css.j2' %}
+{% include '_labelcss.j2' %}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Jost',sans-serif;background:linear-gradient(180deg,#f3efe8 0%,#f3efe8 70%,#e2dcd1 100%)}
+.logo{position:absolute;left:0;top:46px;width:1080px;display:flex;justify-content:center;font-size:36px;color:#1d2b1f;--bg:#f3efe8;--acc:#4f6b3a}
+.floor{position:absolute;left:0;top:1160px;width:1080px;height:190px;background:rgba(0,0,0,.05)}
+.sh{position:absolute;top:1130px;height:30px;border-radius:50%;background:rgba(0,0,0,.3);filter:blur(10px)}
+.bw{position:absolute;top:{{ 1150 - 1247 * 0.62 }}px;width:421px;height:1247px;transform:scale(0.62);transform-origin:0 0}
+.bt{position:relative;width:100%;height:100%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.bt>img{position:absolute;inset:0;width:100%;height:100%}
+.nm{position:absolute;top:1190px;width:261px;text-align:center;font-size:17px;letter-spacing:3px;color:#1d2b1f;opacity:.8}
+.cap{position:absolute;left:0;bottom:28px;width:1080px;text-align:center;font-size:20px;letter-spacing:4px;color:#1d2b1f;opacity:.78}
+.cap small{display:block;margin-top:8px;font-size:14px;letter-spacing:2px;opacity:.8}
+</style></head><body>
+<div class="logo">{{ L.logo('B') }}</div>
+<div class="floor"></div>
+{% for v in variants %}{% set x = 20 + loop.index0 * 262 %}
+<div class="sh" style="left:{{ x + 10 }}px;width:240px"></div>
+<div class="bw" style="left:{{ x }}px"><div class="bt" style="-webkit-mask-image:url(../../{{ v.img }});mask-image:url(../../{{ v.img }})"><img src="../../{{ v.img }}">{{ LB.label(L, 'mp', 'B', 'B', v.lbg, v.link, v.lacc) }}</div></div>
+<div class="nm" style="left:{{ x }}px">{{ v.name|upper }}</div>
+{% endfor %}
+<div class="cap">COLOUR RANGE &nbsp;&middot;&nbsp; COMPLEMENTARY LABELS<small>Concept mock-up. Liquid colours are digitally recoloured from the real red bottle photo. Not final artwork.</small></div>
+</body></html>

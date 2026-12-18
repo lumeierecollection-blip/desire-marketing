@@ -1,0 +1,14 @@
+{% macro label(L, kind, style, logo, lbg, link, lacc, wm=False) %}{% set mp = kind == 'mp' %}
+<div class="lab {{ kind }} s-{{ style }}" style="--lbg:{{ lbg }};--link:{{ link }};--lacc:{{ lacc }}">
+{% if style == 'C' %}<div class="frame" style="border-radius:{{ '0' if mp else '0' }}"></div>{% endif %}
+{% if wm %}<div class="wmk">{{ sprig() }}</div>{% endif %}
+{% if not mp %}<div class="in">{% endif %}
+{{ L.logo(logo) }}
+<div class="rule"></div>
+<div class="ttl">{% if mp %}Multipurpose<br>Cleaner{% else %}Soft Touch{% endif %}</div>
+<div class="ext">{% if style == 'B' %}{{ 'Fresh Scent' if mp else 'Easy Clean' }}{% else %}{{ 'FRESH SCENT' if mp else 'EASY CLEAN' }}{% endif %}</div>
+{% if mp %}<div class="uses">carpets &middot; floors &middot; surfaces &middot; seats</div>{% endif %}
+<div class="sz">750 ml</div>
+{% if not mp %}</div>{% endif %}
+</div>
+{% endmacro %}

@@ -15,6 +15,11 @@ if __name__ == "__main__":
     hull = cv2.convexHull(pts)
     m = np.zeros(a.shape, np.uint8)
     cv2.fillConvexPoly(m, hull, 255)
+    lm = cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 1.5)
+    lm[a < 200] = 0
+    Image.fromarray(np.dstack([np.full(lm.shape + (3,), 255, np.uint8)[:, :, :3].reshape(lm.shape + (3,)), lm])).save(ROOT / "assets/concept/soft-touch-labelmask.png")
+    x, y, w, h = cv2.boundingRect(hull)
+    print("original label bbox", x, y, w, h)
     m = cv2.dilate(m, np.ones((15, 15), np.uint8))
     m[a < 200] = 0
     base = rgb.copy()
