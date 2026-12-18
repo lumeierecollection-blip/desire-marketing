@@ -35,7 +35,7 @@ def text_fallback(px, b, prods):
     lines += ["", "PRICING OPTIONS", f"Single bottle: {px['single']}", f"BOX OF 12 - {px['box']}",
               f"{px['box_unit']} per bottle when purchasing a box of 12. Save {px['save']} compared with individual purchases.",
               f"5 LITRE - {px['litre']} {FIVE_NOTE}", "", f"Request a bulk quote: {LINKS['quote']}", f"Individual purchases: {LINKS['enquiry']}", "",
-              f"{b['name']} - [Physical address] - Pretoria, Gauteng - {b['email']} - WhatsApp {b['whatsapp']}",
+              f"{b['name']} - {b['address']} - {b['email']} - WhatsApp {b['whatsapp']}",
               f"{BASIS} To stop receiving messages from us, reply STOP."]
     return "\n".join(lines) + "\n"
 

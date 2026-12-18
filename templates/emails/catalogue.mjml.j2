@@ -109,7 +109,7 @@
           <mj-social-element src="{{ img }}icon-{{ n }}-white.png" href="{{ links[n] }}" alt="{{ n|capitalize }}" background-color="transparent" padding="0 8px" icon-padding="0" />
           {% endfor %}
         </mj-social>
-        <mj-text align="center" color="#ffffff" font-size="11px" line-height="1.6" padding="0 0 8px">{{ b.name }} &middot; [Physical address] &middot; Pretoria, Gauteng<br>{{ b.email }} &middot; WhatsApp {{ b.whatsapp }}</mj-text>
+        <mj-text align="center" color="#ffffff" font-size="11px" line-height="1.6" padding="0 0 8px">{{ b.name }} &middot; {{ b.address }}<br>{{ b.email }} &middot; WhatsApp {{ b.whatsapp }}</mj-text>
         <mj-text align="center" color="#c9c9c9" font-size="10px" line-height="1.6" padding="0">{{ basis }} This is a marketing message from {{ b.name }}. To stop receiving messages from us, simply reply STOP.</mj-text>
       </mj-column>
     </mj-section>
