@@ -29,9 +29,11 @@ def sheet(files, cols, cell, out, labels=True):
 
 if __name__ == "__main__":
     run("cutout.py")
+    run("fetch_leaves.py")
     run("render_assets.py")
     run("build_emails.py")
     run("build_posts.py")
+    run("build_campaign.py")
     posts = sorted((ROOT / "out/posts").glob("*.png"))
     sheet(posts, 5, (480, 480), ROOT / "out/posts-comparison.png")
     emails = sorted((ROOT / "out/emails").glob("*-desktop.png"))

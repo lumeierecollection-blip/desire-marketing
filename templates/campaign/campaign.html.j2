@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Mulish:wght@400;600;700;800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--m:#7a1627;--m2:#5e0f1d;--c:#d9de9b;--w:#fbf7e8;--g:#2f6b34}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Mulish',sans-serif}
+.abs{position:absolute}
+.logo{position:absolute;top:44px;left:0;width:100%;text-align:center;font-weight:800;font-size:30px;letter-spacing:2px}
+.panel{position:absolute;border-radius:96px}
+.pill{position:absolute;border-radius:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:30px;line-height:1.3;padding:0 40px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:900;line-height:1.02}
+.txt{position:absolute;font-size:27px;line-height:1.5;font-weight:600}
+.ring{position:absolute;border-radius:50%;border-style:solid}
+.grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.22;pointer-events:none}
+{% if tile in ['T1','T3','T5','T7','T9'] %}
+body{background:var(--m);color:var(--w)}
+{% elif tile == 'H' %}
+body{background:#b9d0a2;color:#1d3a22}
+{% else %}
+body{background:var(--c);color:var(--m)}
+{% endif %}
+</style></head><body>
+{% macro bottle(cx,cy,h,rot) -%}
+<img class="abs" src="{{ p.cutout }}" alt="{{ p.line }} {{ p.name }}" style="left:{{ cx }}px;top:{{ cy }}px;height:{{ h }}px;transform:translate(-50%,-50%) rotate({{ rot }}deg);filter:drop-shadow(0 30px 28px rgba(25,0,8,.4))">
+{%- endmacro %}
+{% macro leaf(name,cx,cy,h,rot,flip=1) -%}
+<img class="abs" src="../../assets/leaf/{{ name }}.png" style="left:{{ cx + 46 }}px;top:{{ cy + 56 }}px;height:{{ h }}px;transform:translate(-50%,-50%) rotate({{ rot }}deg) scaleX({{ flip }});filter:brightness(0) blur(18px);opacity:.3">
+<img class="abs" src="../../assets/leaf/{{ name }}.png" alt="" style="left:{{ cx }}px;top:{{ cy }}px;height:{{ h }}px;transform:translate(-50%,-50%) rotate({{ rot }}deg) scaleX({{ flip }});filter:drop-shadow(0 16px 14px rgba(20,20,5,.35))">
+{%- endmacro %}
+
+{% if tile == 'T1' %}
+<div class="logo">[Logo]</div>
+<div class="panel" style="left:140px;top:130px;width:800px;height:900px;background:var(--c)"></div>
+<h2 class="abs" style="left:140px;top:170px;width:800px;text-align:center;font-size:62px;color:var(--m)">Desire<br>at a glance</h2>
+<div class="pill" style="left:200px;top:400px;width:680px;height:130px;background:var(--m)">Fresh Scent</div>
+<div class="pill" style="left:200px;top:565px;width:680px;height:130px;background:var(--m)">{{ p.name }}</div>
+<div class="pill" style="left:200px;top:730px;width:680px;height:130px;background:var(--m)">{{ p.format }} &middot; {{ p.size }}</div>
+{{ bottle(560,1110,860,-90) }}
+
+{% elif tile == 'T2' %}
+<div class="logo" style="color:var(--m)">[Logo]</div>
+<div class="ring" style="left:-160px;top:120px;width:1300px;height:620px;border-width:46px;border-color:var(--m);transform:rotate(-14deg)"></div>
+{{ bottle(540,360,640,-84) }}
+<div class="panel" style="left:150px;top:690px;width:780px;height:520px;background:var(--m)"></div>
+<h2 class="abs" style="left:150px;top:740px;width:780px;text-align:center;font-size:84px;color:var(--c)">Best for<br>Home</h2>
+<div class="txt" style="left:230px;top:1000px;width:620px;text-align:center;color:var(--w)">[Product description to be supplied]. Fresh Scent.</div>
+
+{% elif tile == 'T3' %}
+<div class="logo">[Logo]</div>
+<div class="abs" style="inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 24px,rgba(255,255,255,0) 24px 48px)"></div>
+{{ leaf('fern',760,860,1000,-8) }}
+<h1 class="abs" style="left:70px;top:150px;font-size:92px;color:var(--c)">Best for<br>Home</h1>
+<div class="txt" style="left:70px;top:430px;width:470px;color:var(--w)">[Product description to be supplied]. {{ p.name }}, Fresh Scent.</div>
+{{ bottle(830,960,860,6) }}
+
+{% elif tile == 'T4' %}
+<div class="logo">[Logo]</div>
+<div class="ring" style="left:-360px;top:-80px;width:1100px;height:1100px;border-width:44px;border-color:var(--m)"></div>
+<div class="pill" style="left:50px;top:470px;width:470px;height:150px;background:var(--m);color:var(--w)">Fresh Scent</div>
+<div class="pill" style="left:50px;top:650px;width:470px;height:150px;background:var(--m);color:var(--w)">{{ p.name }}</div>
+<div class="pill" style="left:50px;top:830px;width:470px;height:150px;background:var(--m);color:var(--w)">{{ px.single }} per bottle</div>
+{{ leaf('eucalyptus',330,1190,420,24) }}
+{{ bottle(700,700,1000,0) }}
+
+{% elif tile == 'T5' %}
+<div class="logo">[Logo]</div>
+<div class="panel" style="left:70px;top:170px;width:840px;height:400px;background:#fff;border-radius:80px"></div>
+<h1 class="abs" style="left:300px;top:196px;font-size:150px;line-height:.98;color:var(--m)">Best<br>for Home</h1>
+<div class="panel" style="left:250px;top:610px;width:760px;height:640px;background:var(--c);border-radius:90px"></div>
+<div class="abs" style="left:300px;top:660px;width:660px;color:var(--m)">
+<div style="font-weight:800;font-size:56px;font-family:'Playfair Display',serif">{{ px.single }} per bottle</div>
+<div class="txt" style="position:static;margin-top:22px;font-size:30px;color:var(--m)"><b>BOX OF 12 &middot; {{ px.box }}</b><br>{{ px.box_unit }} per bottle when purchasing a box of 12. Save {{ px.save }} compared with individual purchases.</div>
+<div class="txt" style="position:static;margin-top:22px;font-size:26px;color:var(--m)">5 LITRE &middot; {{ px.litre }}<br>{{ five_note }}</div></div>
+{{ bottle(300,720,720,24) }}
+
+{% elif tile == 'T6' %}
+<div class="logo" style="color:var(--m)">[Logo]</div>
+<div class="ring" style="left:-240px;top:300px;width:1500px;height:1000px;border-width:60px;border-color:var(--m);transform:rotate(-30deg)"></div>
+{{ bottle(540,780,1020,-40) }}
+<div class="pill" style="left:420px;top:120px;width:600px;height:170px;background:var(--m);color:var(--w);font-size:26px;border-radius:50px">Fresh Scent. [Product description to be supplied]</div>
+
+{% elif tile == 'T7' %}
+<div class="logo">[Logo]</div>
+<div class="ring" style="left:140px;top:300px;width:820px;height:820px;background:var(--c);border-width:0"></div>
+<h1 class="abs" style="left:64px;top:1230px;transform-origin:left top;transform:rotate(-90deg);font-size:100px;color:var(--c);white-space:nowrap">Best for Home</h1>
+<div class="abs" style="left:310px;top:1040px;width:620px;height:260px;border-radius:28px;background:linear-gradient(90deg,#d9c58a,#c4a965)"></div>
+<div class="abs" style="left:360px;top:880px;width:520px;height:190px;border-radius:24px;background:linear-gradient(90deg,#e5d49c,#cdb472)"></div>
+{{ bottle(620,610,700,0) }}
+<div class="abs" style="left:540px;top:1275px;width:520px;font-size:24px;font-weight:700;color:var(--c);text-align:right;transform:translateX(-0px)">{{ p.name }} &middot; Fresh Scent</div>
+
+{% elif tile == 'T8' %}
+<div class="logo" style="color:var(--m)">[Logo]</div>
+<div class="abs" style="left:-420px;top:830px;width:900px;height:900px;border-radius:50%;background:var(--m)"></div>
+<div class="panel" style="left:420px;top:150px;width:600px;height:420px;background:var(--m);border-radius:70px"></div>
+<div class="txt" style="left:470px;top:200px;width:500px;color:var(--w);font-size:28px">Fresh Scent.<br>[Product description to be supplied]. {{ px.single }} per bottle &middot; Box of 12 {{ px.box }}.</div>
+{{ bottle(480,780,900,-36) }}
+{{ leaf('eucalyptus',830,1110,480,-20,-1) }}
+
+{% elif tile == 'T9' %}
+<div class="logo">[Logo]</div>
+<div class="ring" style="left:-380px;top:760px;width:1400px;height:1400px;border-width:50px;border-color:var(--c)"></div>
+<div class="panel" style="left:60px;top:170px;width:560px;height:640px;background:var(--c);border-radius:100px"></div>
+<h2 class="abs" style="left:100px;top:210px;width:480px;font-size:70px;color:var(--m)">Meet<br>{{ p.name }}</h2>
+<div class="txt" style="left:100px;top:470px;width:480px;color:var(--m);font-size:28px">[Product description to be supplied]. Fresh Scent. {{ p.format }}, {{ p.size }}.</div>
+{{ leaf('fern',830,520,820,14) }}
+{{ bottle(780,960,880,-4) }}
+
+{% elif tile == 'H' %}
+<div class="abs" style="inset:0;background:radial-gradient(120% 90% at 62% 40%,#d7e6c4 0%,#b9d0a2 55%,#9db98a 100%)"></div>
+{% for t in [(-120,40,1500,150,-9),(-120,280,1500,120,-9),(-120,510,1500,150,-9),(-120,760,1500,110,-9),(-120,980,1500,130,-9)] %}
+<div class="abs" style="left:{{ t[0] }}px;top:{{ t[1] }}px;width:{{ t[2] }}px;height:{{ t[3] }}px;background:rgba(58,98,52,.28);transform:rotate({{ t[4] }}deg);filter:blur(9px)"></div>
+{% endfor %}
+<div class="abs" style="left:-60px;top:1020px;width:760px;height:420px;background:rgba(40,72,38,.5);clip-path:polygon(0 30%,100% 100%,0 100%);filter:blur(7px)"></div>
+{{ leaf('fern',130,300,640,24,-1) }}
+<img class="abs" src="{{ p.cutout }}" alt="" style="left:{{ 560 + 70 }}px;top:{{ 640 + 60 }}px;height:1010px;transform:translate(-50%,-50%) rotate(-14deg);filter:brightness(0) blur(22px);opacity:.34">
+{{ bottle(560,640,1010,-14) }}
+<div class="abs" style="left:60px;bottom:64px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:46px;line-height:1.05;color:#1d3a22">{{ p.line }}<br>{{ p.name }}</div>
+<div class="abs" style="right:60px;bottom:70px;font-weight:700;font-size:22px;letter-spacing:5px;color:#1d3a22;text-align:right">FRESH SCENT<br><span style="font-size:34px;letter-spacing:2px">{{ px.single }}</span></div>
+<svg class="grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+{% endif %}
+</body></html>
