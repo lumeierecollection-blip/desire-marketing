@@ -1,0 +1,6 @@
+{
+  "currency": "ZAR",
+  "single_bottle": {"price": 110},
+  "box_of_12": {"units": 12, "discount_per_bottle": 20},
+  "five_litre": {"price": 250, "note": "Separate 5 litre container. Not confirmed to be the same product as the bottles. Does not qualify for the box discount."}
+}

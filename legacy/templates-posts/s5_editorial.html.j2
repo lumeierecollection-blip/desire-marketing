@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fff;position:relative;overflow:hidden;font-family:'Inter','Segoe UI',sans-serif;color:#fff}
+.left{position:absolute;left:0;top:0;width:650px;height:1350px;background:#fff;color:#1b1b1b;overflow:hidden}
+.left img{position:absolute;left:-275px;top:50px;width:1200px;height:1200px;mix-blend-mode:multiply}
+.num{position:absolute;left:52px;top:52px;font-family:'Bodoni Moda',Georgia,serif;font-size:26px;font-style:italic}
+.fig{position:absolute;left:52px;bottom:48px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#7a7771;font-weight:500;line-height:1.7}
+.right{position:absolute;left:650px;top:0;right:0;height:1350px;background:#1b1b1b;padding:52px 44px 44px 46px}
+.mast{font-size:15px;letter-spacing:.42em;text-transform:uppercase;font-weight:500;color:#b89b6a;padding-bottom:18px;border-bottom:1px solid #b89b6a}
+h1{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-style:italic;font-size:{{ '56px' if long else '70px' }};line-height:1.05;margin-top:56px}
+.meta{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#a8a49c;margin-top:22px;font-weight:500}
+.desc{font-family:'Bodoni Moda',Georgia,serif;font-size:20px;line-height:1.45;color:#a8a49c;margin-top:22px;font-style:italic}
+.pr{position:absolute;left:46px;right:44px;bottom:140px}
+.row{padding:22px 0;border-top:1px solid #3a3a3a}
+.row:last-child{border-bottom:1px solid #3a3a3a}
+.lab{font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#b89b6a;font-weight:500}
+.val{font-family:'Bodoni Moda',Georgia,serif;font-size:68px;line-height:1.05;margin-top:6px}
+.sub{font-size:15px;line-height:1.5;color:#a8a49c;margin-top:6px;font-weight:300}
+.foot{position:absolute;left:46px;right:44px;bottom:42px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#7a7771;line-height:1.8}
+</style></head><body>
+<div class="left"><div class="num">Nº {{ no }}</div><img src="{{ img }}"><div class="fig">Fig. {{ no }} — {{ p.line }} {{ p.name }}<br>{{ p.size }}</div></div>
+<div class="right">
+ <div class="mast">{{ p.line }}</div>
+ <h1>{{ p.name }}</h1>
+ <div class="meta">{{ p.format }} · {{ p.size }}</div>
+ <div class="desc">{{ p.description }}</div>
+ <div class="pr">
+  <div class="row"><div class="lab">Single bottle</div><div class="val">{{ px.single }}</div></div>
+  <div class="row"><div class="lab">Box of 12</div><div class="val">{{ px.box }}</div><div class="sub">{{ px.box_unit }} per bottle when purchasing a box of 12. Save {{ px.save }} compared with individual purchases.</div></div>
+  <div class="row"><div class="lab">5 litre</div><div class="val">{{ px.litre }}</div><div class="sub">{{ five_note }}</div></div>
+ </div>
+ <div class="foot">{{ b.name }}<br>WhatsApp {{ b.whatsapp }}</div>
+</div>
+</body></html>

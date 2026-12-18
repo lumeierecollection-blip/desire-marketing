@@ -1,0 +1,44 @@
+name: Render marketing previews
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          npm install
+          pip install -r requirements.txt
+      - name: Cache rembg model
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: rembg-isnet-general-use
+      - name: Build cut-outs, emails and posts
+        run: python tools/build_all.py
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marketing-previews
+          path: |
+            out/posts
+            out/emails
+            out/email-assets
+            out/posts-comparison.png
+            out/emails-comparison.png
+            out/debug-cutouts.png
+          retention-days: 14

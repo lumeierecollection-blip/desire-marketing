@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#eef2f6;position:relative;overflow:hidden;font-family:'Barlow','Segoe UI',sans-serif;color:#0f2a4a}
+.band{position:absolute;left:0;top:0;right:0;height:230px;background:#0f2a4a;color:#fff}
+.band .k{position:absolute;left:60px;top:40px;font-size:22px;letter-spacing:.3em;font-weight:600;color:#8fb4de;text-transform:uppercase}
+.band h2{position:absolute;left:60px;top:80px;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:200px;line-height:1;display:none}
+.band h3{position:absolute;left:60px;top:78px;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:96px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.card{position:absolute;left:0;top:230px;width:590px;height:1010px;background:#fff;overflow:hidden;border-right:6px solid #1f5fa8}
+.card img{position:absolute;left:-205px;top:-70px;width:1000px;height:1000px;mix-blend-mode:multiply}
+.card .cap{position:absolute;left:36px;bottom:28px;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#5d7391;font-weight:600}
+.side{position:absolute;left:640px;right:56px;top:262px}
+.side .line{font-size:20px;letter-spacing:.28em;font-weight:600;color:#1f5fa8;text-transform:uppercase}
+.side h1{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:{{ '62px' if long else '78px' }};line-height:.98;margin-top:10px;text-transform:uppercase}
+.side .meta{font-size:22px;font-weight:500;margin-top:14px;color:#44607f}
+.side .desc{font-size:20px;line-height:1.4;margin-top:14px;color:#6a7f99;font-style:italic}
+.opts{margin-top:34px}
+.o{padding:22px 0;border-bottom:1.5px solid #c5d1de}
+.o .lab{font-size:20px;letter-spacing:.2em;font-weight:600;text-transform:uppercase;color:#44607f}
+.o .val{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-size:84px;line-height:1.02}
+.o .sub{font-size:19px;line-height:1.35;color:#44607f;margin-top:4px}
+.enq{position:absolute;left:640px;right:56px;bottom:136px;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#44607f;font-weight:600;line-height:1.7;border-top:4px solid #0f2a4a;padding-top:14px}
+.o.hi{background:#0f2a4a;color:#fff;padding:24px 22px;margin:0 -22px;border-bottom:none}
+.o.hi .lab{color:#8fb4de}.o.hi .sub{color:#d3e2f3}
+.o.hi .tag{display:inline-block;margin-top:10px;background:#1f5fa8;color:#fff;font-size:18px;font-weight:600;letter-spacing:.12em;padding:5px 12px;text-transform:uppercase}
+.foot{position:absolute;left:0;right:0;bottom:0;height:110px;background:#1f5fa8;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 60px;font-size:23px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.foot span:first-child{font-family:'Barlow Condensed',Impact,sans-serif;font-size:36px;font-weight:700}
+</style></head><body>
+<div class="band"><div class="k">{{ p.line }} · Business &amp; bulk supply</div><h3>Bulk cleaning supply</h3></div>
+<div class="card"><img src="{{ img }}"><div class="cap">{{ p.line }} {{ p.name }} · {{ p.size }}</div></div>
+<div class="side">
+ <div class="line">{{ p.line }}</div>
+ <h1>{{ p.name }}</h1>
+ <div class="meta">{{ p.format }} · {{ p.size }}</div>
+ <div class="desc">{{ p.description }}</div>
+ <div class="opts">
+  <div class="o hi"><div class="lab">Box of 12</div><div class="val">{{ px.box }}</div><div class="sub">{{ px.box_unit }} per bottle when purchasing a box of 12.</div><span class="tag">Save {{ px.save }} vs individual</span></div>
+  <div class="o"><div class="lab">Single bottle</div><div class="val">{{ px.single }}</div></div>
+  <div class="o"><div class="lab">5 litre</div><div class="val">{{ px.litre }}</div><div class="sub">{{ five_note }}</div></div>
+ </div>
+</div>
+<div class="enq">Quotations &nbsp;·&nbsp; Bulk supply<br>Individual purchases</div>
+<div class="foot"><span>Request a bulk quote</span><span>WhatsApp {{ b.whatsapp }}</span></div>
+</body></html>

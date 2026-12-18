@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1080px;overflow:hidden;font-family:'Mulish',sans-serif;position:relative;background:{{ pal.top }}}
+.wall{position:absolute;inset:0;background:linear-gradient(180deg,{{ pal.top }} 0%,{{ pal.wall1 }} 30%,{{ pal.wall2 }} 72%,{{ pal.floor }} 80%,{{ pal.floor2 }} 100%)}
+.panel{position:absolute;left:176px;width:742px;top:0;height:860px;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 25%,rgba(255,255,255,0) 60%,rgba(0,0,0,.05))}
+.pillar{position:absolute;left:150px;top:0;width:34px;height:860px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.15))}
+.shade{position:absolute;right:0;top:0;width:200px;height:860px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.18))}
+.leaves{position:absolute;right:-30px;top:60px;width:340px;height:520px;opacity:.9}
+.cubeL{position:absolute;left:-30px;top:830px;width:170px;height:100px;background:{{ marble }};background-size:cover;transform:skewY(-6deg);box-shadow:0 12px 26px rgba(30,70,100,.18)}
+.cubeR{position:absolute;left:956px;top:700px;width:180px;height:260px;background:{{ marble }};background-size:cover;box-shadow:-10px 14px 28px rgba(30,70,100,.2)}
+.disc{position:absolute;left:100px;top:880px;width:880px;height:132px;border-radius:50%;background:linear-gradient(180deg,{{ pal.disc1 }},{{ pal.disc2 }});box-shadow:0 10px 0 {{ pal.disc3 }}}
+.shadow{position:absolute;left:380px;top:1000px;width:330px;height:34px;border-radius:50%;background:rgba(10,20,30,.55);filter:blur(10px)}
+.body{position:absolute;left:218px;top:760px;width:644px;height:190px;background:{{ marble }};background-size:cover;border-radius:0 0 322px 322px / 0 0 62px 62px;box-shadow:inset 0 -14px 24px rgba(40,70,100,.12)}
+.top{position:absolute;left:210px;top:704px;width:660px;height:112px;border-radius:50%;background:{{ marble }};background-size:cover;box-shadow:inset 0 3px 8px rgba(255,255,255,.9),0 2px 0 rgba(120,140,160,.25)}
+.prod{position:absolute;left:540px;top:{{ 770 - ph }}px;height:{{ ph }}px;transform:translateX(-50%);filter:drop-shadow(0 14px 12px rgba(10,30,50,.35))}
+.pshadow{position:absolute;left:{{ 540 - 120 }}px;top:748px;width:240px;height:36px;border-radius:50%;background:rgba(20,40,60,.28);filter:blur(9px)}
+h1{position:absolute;top:{{ 118 if p.long else 128 }}px;left:0;width:1080px;text-align:center;font-weight:500;font-size:{{ 62 if p.long else 76 }}px;letter-spacing:1px;color:#101214;line-height:1.05}
+.sub{position:absolute;top:{{ 262 if p.long else 238 }}px;left:0;width:1080px;text-align:center;font-weight:500;font-size:19px;letter-spacing:5.5px;color:#4d5a63}
+.foot{position:absolute;left:0;bottom:30px;width:1080px;text-align:center;font-size:17px;font-weight:700;letter-spacing:4px;color:{{ pal.foot }}}
+.foot small{display:block;margin-top:8px;font-size:13px;font-weight:500;letter-spacing:3px;opacity:.85}
+</style></head><body>
+<div class="wall"></div><div class="panel"></div><div class="pillar"></div><div class="shade"></div>
+<svg class="leaves" viewBox="0 0 340 520"><defs><filter id="bl"><feGaussianBlur stdDeviation="3.2"/></filter>
+<path id="lf" d="M0 0C26-34 78-36 118 0C78 36 26 34 0 0Z"/></defs>
+<g fill="{{ pal.leaf }}" opacity=".34" filter="url(#bl)">
+<path d="M330 0C250 120 230 260 280 470" stroke="{{ pal.leaf }}" stroke-width="5" fill="none"/>
+<use href="#lf" transform="translate(305 60) rotate(160) scale(1.1)"/><use href="#lf" transform="translate(286 120) rotate(20) scale(1.15)"/>
+<use href="#lf" transform="translate(262 190) rotate(165) scale(1.2)"/><use href="#lf" transform="translate(246 250) rotate(25) scale(1.2)"/>
+<use href="#lf" transform="translate(246 320) rotate(160) scale(1.1)"/><use href="#lf" transform="translate(262 380) rotate(30) scale(1.0)"/>
+<use href="#lf" transform="translate(278 440) rotate(150) scale(.9)"/></g></svg>
+<div class="cubeL"></div><div class="cubeR"></div>
+<div class="disc"></div><div class="shadow"></div><div class="body"></div><div class="top"></div>
+<div class="pshadow"></div>
+<h1>{{ p.name|upper }}</h1>
+<div class="sub">{{ p.format|upper }} &middot; {{ p.size|upper }}</div>
+<img class="prod" src="{{ p.cutout }}" alt="{{ p.line }} {{ p.name }}">
+<div class="foot">{{ px.single }} EACH &nbsp;&middot;&nbsp; BOX OF 12 {{ px.box }} &nbsp;&middot;&nbsp; 5 L {{ px.litre }}<small>{{ px.box_unit }} PER BOTTLE IN A BOX OF 12 &middot; SAVE {{ px.save }}</small></div>
+</body></html>

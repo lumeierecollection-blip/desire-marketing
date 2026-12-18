@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1080px;overflow:hidden;font-family:'Montserrat',sans-serif;position:relative;background:#fff}
+.bg{position:absolute;left:0;top:0;width:1080px;height:875px;background:{{ pal.bg }}}
+.floor{position:absolute;left:0;top:875px;width:1080px;height:205px;background:linear-gradient(#ffffff,#f7f7f6)}
+.head{position:absolute;top:84px;left:0;width:1080px;text-align:center;color:#fff;line-height:1.14}
+.head b{display:block;font-weight:800;font-size:{{ 56 if p.long else 64 }}px;letter-spacing:.5px}
+.head span{display:block;font-weight:300;font-size:{{ 56 if p.long else 64 }}px}
+.badge{position:absolute;left:290px;top:318px;width:196px;height:196px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center}
+.badge:before{content:"";position:absolute;inset:11px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85)}
+.badge div{text-align:center;color:#fff}
+.badge .v{font-weight:800;font-size:54px;line-height:1}
+.badge .l{font-weight:500;font-size:15px;letter-spacing:3px;margin-top:8px}
+.prod{position:absolute;left:668px;bottom:112px;transform:translateX(-50%);height:690px;-webkit-box-reflect:below -4px linear-gradient(transparent 72%,rgba(255,255,255,.28));filter:drop-shadow(0 10px 14px rgba(70,50,30,.22))}
+.prices{position:absolute;left:72px;top:902px;width:430px;color:#3c3128}
+.row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #e6e1db;padding:7px 0 6px}
+.row:last-child{border-bottom:0}
+.row .k{font-size:14px;font-weight:600;letter-spacing:3px}
+.row .v{font-size:27px;font-weight:800}
+.sub{font-size:12.5px;color:#7a6c5e;font-weight:500;letter-spacing:.4px;margin-top:-3px;padding-bottom:3px}
+.tag{position:absolute;right:56px;bottom:30px;font-size:13px;letter-spacing:2px;color:#9a8e82;font-weight:500}
+</style></head><body>
+<div class="bg"></div><div class="floor"></div>
+<div class="head"><b>{{ p.line|upper }}</b><span>{{ p.name|upper }}</span></div>
+<div class="badge"><div><div class="v">{{ px.single }}</div><div class="l">PER BOTTLE</div></div></div>
+<img class="prod" src="{{ p.cutout }}" alt="{{ p.line }} {{ p.name }}">
+<div class="prices">
+  <div class="row"><span class="k">SINGLE BOTTLE</span><span class="v">{{ px.single }}</span></div>
+  <div class="row"><span class="k">BOX OF 12</span><span class="v">{{ px.box }}</span></div>
+  <div class="sub">{{ px.box_unit }} per bottle &middot; save {{ px.save }}</div>
+  <div class="row"><span class="k">5 LITRE</span><span class="v">{{ px.litre }}</span></div>
+  <div class="sub">{{ five_note }}</div>
+</div>
+<div class="tag">{{ b.name }}</div>
+</body></html>

@@ -1,0 +1,121 @@
+<mjml>
+<mj-head>
+  <mj-title>{{ b.name }} &ndash; cleaning products</mj-title>
+  <mj-preview>Our range with prices: single bottle {{ px.single }}, box of 12 {{ px.box }}.</mj-preview>
+  <mj-attributes>
+    <mj-all font-family="Helvetica, Arial, sans-serif" />
+    <mj-text font-size="14px" line-height="1.6" color="{{ t.ink }}" />
+    <mj-button background-color="{{ t.btn }}" color="{{ t.btn_text }}" font-size="12px" font-weight="bold" letter-spacing="1px" border-radius="3px" inner-padding="13px 22px" />
+  </mj-attributes>
+  <mj-style>a{color:{{ t.ink }}} .vib a{text-decoration:underline}</mj-style>
+</mj-head>
+<mj-body background-color="{{ t.outer }}" width="640px">
+
+  <mj-section background-color="{{ t.page }}" padding="16px 40px 0">
+    <mj-column width="60%" vertical-align="middle">
+      <mj-social mode="horizontal" align="left" padding="0" icon-size="20px">
+        {% for n in ['facebook','instagram','linkedin','whatsapp'] %}
+        <mj-social-element src="{{ img }}icon-{{ n }}-{{ t.icon }}.png" href="{{ links[n] }}" alt="{{ n|capitalize }}" background-color="transparent" padding="0 12px 0 0" icon-padding="0" />
+        {% endfor %}
+      </mj-social>
+    </mj-column>
+    <mj-column width="40%" vertical-align="middle">
+      <mj-text css-class="vib" align="right" font-size="11px" padding="0"><a href="{{ links.web }}">View in browser</a></mj-text>
+    </mj-column>
+  </mj-section>
+
+  <mj-section background-color="{{ t.page }}" padding="26px 40px 0">
+    <mj-column>
+      <mj-text font-size="22px" font-weight="800" padding="0">{{ b.name }}</mj-text>
+      <mj-text font-size="11px" color="{{ t.mute }}" padding="2px 0 0">[Business logo placeholder]</mj-text>
+    </mj-column>
+  </mj-section>
+
+{% if t.hero == 'side' %}
+  <mj-section background-color="{{ t.page }}" padding="30px 40px 10px">
+    <mj-column width="50%" vertical-align="middle">
+      <mj-text font-size="26px" line-height="1.25" padding="0 0 10px"><b>{{ products[0].line }}</b> cleaning products for your home</mj-text>
+      <mj-text font-size="12px" color="{{ t.mute }}" padding="0 0 16px">[Short brand description to be supplied]. [Reason for contacting this recipient &ndash; personalised per recipient].</mj-text>
+      <mj-button href="{{ links.quote }}" align="left" padding="0">REQUEST A QUOTE &rarr;</mj-button>
+    </mj-column>
+    <mj-column width="50%" vertical-align="middle">
+      <mj-image src="{{ img }}hero-blob.png" alt="{{ products[0].line }} {{ products[0].name }} and {{ products[1].name }}" padding="0" />
+    </mj-column>
+  </mj-section>
+{% else %}
+  <mj-section background-color="{{ t.page }}" padding="22px 0 0">
+    <mj-column>
+      <mj-image src="{{ img }}{{ t.hero_img }}" alt="{{ products[0].line }} {{ products[0].name }} and {{ products[1].name }}" padding="0" />
+    </mj-column>
+  </mj-section>
+  <mj-section background-color="{{ t.page }}" padding="26px 40px 6px">
+    <mj-column>
+      <mj-text align="center" font-size="26px" line-height="1.25" padding="0 0 8px"><b>{{ products[0].line }}</b> cleaning products for your home</mj-text>
+      <mj-text align="center" font-size="12px" color="{{ t.mute }}" padding="0 30px 16px">[Short brand description to be supplied]. [Reason for contacting this recipient &ndash; personalised per recipient].</mj-text>
+      <mj-button href="{{ links.quote }}" padding="0">REQUEST A QUOTE &rarr;</mj-button>
+    </mj-column>
+  </mj-section>
+{% endif %}
+
+  <mj-section background-color="{{ t.page }}" padding="34px 40px 12px">
+    <mj-column>
+      <mj-text align="center" font-size="20px" font-weight="800" padding="0">Our Products</mj-text>
+    </mj-column>
+  </mj-section>
+
+  <mj-wrapper background-color="{{ t.page }}" padding="0 28px 10px">
+    <mj-section background-color="#ffffff" border="1px solid {{ t.line }}" border-radius="14px" padding="22px 12px 14px">
+      {% for p in products %}
+      <mj-column width="50%" padding="0 10px">
+        <mj-image src="{{ img }}card-{{ t.card }}-{{ p.id }}.png" alt="{{ p.line }} {{ p.name }}, {{ p.size }}" padding="0 0 12px" />
+        <mj-text font-size="14px" font-weight="800" letter-spacing=".5px" padding="0 4px 2px">{{ (p.line ~ ' ' ~ p.name)|upper }}</mj-text>
+        <mj-text font-size="12px" color="{{ t.mute }}" padding="0 4px 4px">{{ p.format }} &middot; {{ p.size }}<br>{{ p.description }}</mj-text>
+        <mj-text font-size="20px" font-weight="800" padding="2px 4px 10px">{{ px.single }}</mj-text>
+        <mj-button href="{{ links.enquiry }}" align="left" padding="0 4px 12px">ENQUIRE &rarr;</mj-button>
+      </mj-column>
+      {% endfor %}
+    </mj-section>
+  </mj-wrapper>
+
+  <mj-section background-color="{{ t.page }}" padding="26px 40px 6px">
+    <mj-column>
+      <mj-text align="center" font-size="20px" font-weight="800" padding="0">Pricing options</mj-text>
+    </mj-column>
+  </mj-section>
+  <mj-section background-color="{{ t.page }}" padding="10px 28px 8px">
+    <mj-column width="31%" padding="0 6px" background-color="{{ t.soft }}" border-radius="10px" inner-border-radius="10px">
+      <mj-text align="center" font-size="10px" font-weight="bold" letter-spacing="2px" color="{{ t.mute }}" padding="18px 8px 0">SINGLE BOTTLE</mj-text>
+      <mj-text align="center" font-size="26px" font-weight="800" padding="2px 8px 20px">{{ px.single }}</mj-text>
+    </mj-column>
+    <mj-column width="38%" padding="0 6px" background-color="{{ t.accent }}" border-radius="10px" inner-border-radius="10px">
+      <mj-text align="center" font-size="10px" font-weight="bold" letter-spacing="2px" color="{{ t.accent_text }}" padding="18px 8px 0">BOX OF 12</mj-text>
+      <mj-text align="center" font-size="26px" font-weight="800" color="{{ t.accent_text }}" padding="2px 8px 2px">{{ px.box }}</mj-text>
+      <mj-text align="center" font-size="11px" line-height="1.45" color="{{ t.accent_text }}" padding="0 10px 18px">{{ px.box_unit }} per bottle when purchasing a box of 12. Save {{ px.save }} compared with individual purchases.</mj-text>
+    </mj-column>
+    <mj-column width="31%" padding="0 6px" background-color="{{ t.soft }}" border-radius="10px" inner-border-radius="10px">
+      <mj-text align="center" font-size="10px" font-weight="bold" letter-spacing="2px" color="{{ t.mute }}" padding="18px 8px 0">5 LITRE</mj-text>
+      <mj-text align="center" font-size="26px" font-weight="800" padding="2px 8px 2px">{{ px.litre }}</mj-text>
+      <mj-text align="center" font-size="11px" color="{{ t.mute }}" padding="0 8px 18px">{{ five_note }}</mj-text>
+    </mj-column>
+  </mj-section>
+
+  <mj-section background-color="{{ t.page }}" padding="14px 40px 34px">
+    <mj-column width="50%" padding="0 4px"><mj-button href="{{ links.quote }}" width="100%" padding="0">REQUEST A BULK QUOTE &rarr;</mj-button></mj-column>
+    <mj-column width="50%" padding="0 4px"><mj-button href="{{ links.enquiry }}" width="100%" padding="0" background-color="{{ t.page }}" color="{{ t.btn }}" border="2px solid {{ t.btn }}">INDIVIDUAL PURCHASES &rarr;</mj-button></mj-column>
+  </mj-section>
+
+  <mj-wrapper background-color="{{ t.page }}" padding="0 28px 28px">
+    <mj-section background-color="{{ t.footer }}" border-radius="12px" padding="22px 24px 20px">
+      <mj-column>
+        <mj-social mode="horizontal" align="center" padding="0 0 12px" icon-size="20px">
+          {% for n in ['facebook','instagram','linkedin','whatsapp'] %}
+          <mj-social-element src="{{ img }}icon-{{ n }}-white.png" href="{{ links[n] }}" alt="{{ n|capitalize }}" background-color="transparent" padding="0 8px" icon-padding="0" />
+          {% endfor %}
+        </mj-social>
+        <mj-text align="center" color="#ffffff" font-size="11px" line-height="1.6" padding="0 0 8px">{{ b.name }} &middot; [Physical address] &middot; Pretoria, Gauteng<br>{{ b.email }} &middot; WhatsApp {{ b.whatsapp }}</mj-text>
+        <mj-text align="center" color="#c9c9c9" font-size="10px" line-height="1.6" padding="0">You are receiving this message because [basis for contact &ndash; to be confirmed before any sending]. This is a marketing message from {{ b.name }}. To stop receiving messages from us, reply STOP or use [opt-out link placeholder].</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-wrapper>
+</mj-body>
+</mjml>

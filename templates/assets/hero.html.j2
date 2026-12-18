@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+{% if kind == 'blob' %}
+html,body{width:600px;height:520px;background:transparent;overflow:hidden;position:relative}
+.p{position:absolute;bottom:62px;transform:translateX(-50%);filter:drop-shadow(0 14px 12px rgba(0,0,0,.45))}
+.a{left:218px;height:392px}.b{left:402px;height:372px}
+{% elif kind == 'tan' %}
+html,body{width:1280px;height:640px;overflow:hidden;position:relative;background:#fff}
+.bg{position:absolute;left:0;top:0;width:1280px;height:524px;background:#deb998}
+.floor{position:absolute;left:0;top:524px;width:1280px;height:116px;background:linear-gradient(#fff,#f6f5f3)}
+.p{position:absolute;bottom:66px;transform:translateX(-50%);-webkit-box-reflect:below -4px linear-gradient(transparent 70%,rgba(255,255,255,.28));filter:drop-shadow(0 8px 12px rgba(70,50,30,.22))}
+.a{left:515px;height:470px}.b{left:770px;height:446px}
+.ring{position:absolute;left:150px;top:150px;width:230px;height:230px;border-radius:50%;border:3px solid #fff}
+.ring:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85)}
+{% else %}
+html,body{width:1280px;height:640px;overflow:hidden;position:relative}
+body{background:linear-gradient(180deg,#fff 0%,{{ w1 }} 28%,{{ w2 }} 74%,{{ fl }} 82%,{{ fl2 }} 100%)}
+.panel{position:absolute;left:150px;width:980px;top:0;height:520px;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 60%,rgba(0,0,0,.05))}
+.disc{position:absolute;left:230px;top:462px;width:820px;height:128px;border-radius:50%;background:linear-gradient(180deg,#e6f2f9,#c4dff0);box-shadow:0 9px 0 #a9cbe0}
+.body{position:absolute;left:290px;top:420px;width:700px;height:132px;background:{{ marble }};background-size:cover;border-radius:0 0 350px 350px / 0 0 52px 52px}
+.top{position:absolute;left:282px;top:368px;width:716px;height:104px;border-radius:50%;background:{{ marble }};background-size:cover;box-shadow:inset 0 3px 8px rgba(255,255,255,.9)}
+.p{position:absolute;transform:translateX(-50%);filter:drop-shadow(0 12px 10px rgba(10,30,50,.35))}
+.a{left:580px;height:300px;top:90px}.b{left:704px;height:285px;top:105px}
+{% endif %}
+</style></head><body>
+{% if kind == 'blob' %}
+<svg width="600" height="520" viewBox="0 0 600 520" style="position:absolute;left:0;top:0">
+<path d="M300 30C430 10 560 90 570 230C580 370 470 490 320 495C170 500 40 420 35 280C30 150 150 50 300 30Z" fill="#17151b"/>
+<path d="M520 18l34 58h-68z" fill="none" stroke="#17151b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M455 118l12 20h-24z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M72 36h26v26h26v26h-26v26h-26v-26h-26v-26h26z" fill="#e4e4e8"/>
+<circle cx="24" cy="238" r="7" fill="#e4e4e8"/>
+<path d="M552 262l18 18m0-18l-18 18" stroke="#e4e4e8" stroke-width="6" stroke-linecap="round"/>
+<path d="M118 232l16 16m0-16l-16 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="310" cy="445" rx="190" ry="14" fill="#000" opacity=".45"/></svg>
+{% elif kind == 'tan' %}
+<div class="bg"></div><div class="floor"></div><div class="ring"></div>
+{% else %}
+<div class="panel"></div><div class="disc"></div><div class="body"></div><div class="top"></div>
+{% endif %}
+<img class="p a" src="{{ prods[0].cutout }}" alt=""><img class="p b" src="{{ prods[1].cutout }}" alt="">
+</body></html>

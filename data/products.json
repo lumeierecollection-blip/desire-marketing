@@ -1,0 +1,10 @@
+{
+  "brand_on_label": "DESIRE",
+  "business": {"name": "[Business name]", "whatsapp": "[WhatsApp number]", "email": "[Business email]", "facebook": "[Facebook link]", "instagram": "[Instagram link]", "linkedin": "[LinkedIn link]"},
+  "products": [
+    {"id": "soft-touch", "name": "Soft Touch", "line": "Desire", "photo": "soft-touch-750ml.jpg", "size": "750 ml", "format": "Trigger spray",
+     "label_text": ["NEW"], "description": "[Product description to be supplied]"},
+    {"id": "multipurpose", "name": "Multipurpose Cleaner", "line": "Desire", "photo": "multipurpose-cleaner.jpg", "size": "[Size to be confirmed]", "format": "Bottle",
+     "label_text": ["Fresh Scent"], "description": "[Product description to be supplied]"}
+  ]
+}

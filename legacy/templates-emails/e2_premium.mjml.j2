@@ -1,0 +1,87 @@
+<mjml>
+<mj-head>
+  <mj-title>Cleaning products catalogue</mj-title>
+  <mj-preview>The {{ products[0].line }} range. Single bottle {{ px.single }}, box of 12 {{ px.box }}.</mj-preview>
+  <mj-attributes>
+    <mj-all font-family="Helvetica, Arial, sans-serif" />
+    <mj-text font-size="15px" line-height="1.65" color="#2a2622" />
+    <mj-button font-size="13px" letter-spacing="2px" font-weight="bold" border-radius="0" inner-padding="16px 30px" />
+  </mj-attributes>
+  <mj-style>a{color:#2a2622}</mj-style>
+</mj-head>
+<mj-body background-color="#f4efe7" width="640px">
+
+  <mj-section background-color="#f4efe7" padding="34px 28px 10px">
+    <mj-column>
+      <mj-text align="center" font-size="11px" letter-spacing="5px" color="#8a7a62">[BUSINESS LOGO PLACEHOLDER]</mj-text>
+      <mj-text align="center" font-family="Georgia, 'Times New Roman', serif" font-size="34px" line-height="1.15" color="#1d1d1b" padding-top="0">{{ b.name }}</mj-text>
+    </mj-column>
+  </mj-section>
+
+  <mj-section background-color="#ffffff" padding="0">
+    <mj-column>
+      <mj-image src="{{ products[0].img }}" alt="{{ products[0].line }} {{ products[0].name }}, {{ products[0].size }}" padding="30px 0 0" width="360px" />
+    </mj-column>
+  </mj-section>
+  <mj-section background-color="#ffffff" padding="0 40px 30px">
+    <mj-column>
+      <mj-text align="center" font-family="Georgia, 'Times New Roman', serif" font-size="30px" font-style="italic" line-height="1.2" padding-bottom="4px">The {{ products[0].line }} range</mj-text>
+      <mj-text align="center" color="#6d6a65">[Business name] supplies cleaning products in Pretoria. [Reason for contacting this recipient &ndash; personalised per recipient].</mj-text>
+    </mj-column>
+  </mj-section>
+
+  {% for p in products %}
+  <mj-section background-color="{{ '#faf7f2' if loop.index is even else '#ffffff' }}" padding="26px 28px" {% if loop.index is even %}direction="rtl"{% endif %}>
+    <mj-column width="46%" vertical-align="middle">
+      <mj-image src="{{ p.img }}" alt="{{ p.line }} {{ p.name }}, {{ p.size }}" padding="0" />
+    </mj-column>
+    <mj-column width="54%" vertical-align="middle">
+      <mj-text font-size="11px" letter-spacing="4px" color="#a07a3a" font-weight="bold" padding-bottom="0">Nº 0{{ loop.index }} &middot; {{ p.format|upper }}</mj-text>
+      <mj-text font-family="Georgia, 'Times New Roman', serif" font-size="28px" line-height="1.15" padding-top="4px" padding-bottom="2px">{{ p.name }}</mj-text>
+      <mj-text font-size="13px" color="#6d6a65" padding-top="0" padding-bottom="0">{{ p.size }}</mj-text>
+      <mj-text font-size="13px" color="#8a8782" font-style="italic" padding-top="8px" padding-bottom="0">{{ p.description }}</mj-text>
+      <mj-text font-family="Georgia, 'Times New Roman', serif" font-size="30px" padding-top="10px">{{ px.single }} <span style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#6d6a65;letter-spacing:1px">PER BOTTLE</span></mj-text>
+    </mj-column>
+  </mj-section>
+  {% endfor %}
+
+  <mj-section background-color="#1d1d1b" padding="34px 28px 14px">
+    <mj-column>
+      <mj-text align="center" font-size="11px" letter-spacing="5px" color="#b89b6a" font-weight="bold">PRICING</mj-text>
+      <mj-text align="center" font-family="Georgia, 'Times New Roman', serif" color="#ffffff" font-size="26px" font-style="italic" padding-top="0">Three ways to buy</mj-text>
+    </mj-column>
+  </mj-section>
+  <mj-section background-color="#1d1d1b" padding="0 28px 34px">
+    <mj-column width="30%" padding="8px">
+      <mj-text align="center" font-size="11px" letter-spacing="3px" color="#b89b6a" font-weight="bold" padding-bottom="2px">SINGLE BOTTLE</mj-text>
+      <mj-text align="center" font-family="Georgia, 'Times New Roman', serif" font-size="32px" color="#ffffff" padding-top="0">{{ px.single }}</mj-text>
+    </mj-column>
+    <mj-column width="40%" padding="8px" border-left="1px solid #3a3a3a" border-right="1px solid #3a3a3a">
+      <mj-text align="center" font-size="11px" letter-spacing="3px" color="#b89b6a" font-weight="bold" padding-bottom="2px">BOX OF 12</mj-text>
+      <mj-text align="center" font-family="Georgia, 'Times New Roman', serif" font-size="32px" color="#ffffff" padding-top="0" padding-bottom="2px">{{ px.box }}</mj-text>
+      <mj-text align="center" font-size="12px" line-height="1.5" color="#a8a49c" padding-top="0">{{ px.box_unit }} per bottle when purchasing a box of 12. Save {{ px.save }} compared with individual purchases.</mj-text>
+    </mj-column>
+    <mj-column width="30%" padding="8px">
+      <mj-text align="center" font-size="11px" letter-spacing="3px" color="#b89b6a" font-weight="bold" padding-bottom="2px">5 LITRE</mj-text>
+      <mj-text align="center" font-family="Georgia, 'Times New Roman', serif" font-size="32px" color="#ffffff" padding-top="0" padding-bottom="2px">{{ px.litre }}</mj-text>
+      <mj-text align="center" font-size="12px" color="#a8a49c" padding-top="0">{{ five_note }}</mj-text>
+    </mj-column>
+  </mj-section>
+
+  <mj-section background-color="#ffffff" padding="30px 28px 10px">
+    <mj-column>
+      <mj-button href="{{ links.quote }}" background-color="#1d1d1b" color="#ffffff">REQUEST A QUOTATION</mj-button>
+      <mj-text align="center" font-size="13px" padding-top="14px"><a href="{{ links.enquiry }}">Enquire about individual purchases</a></mj-text>
+    </mj-column>
+  </mj-section>
+  <mj-section background-color="#ffffff" padding="0 28px 30px">
+    <mj-column>
+      <mj-divider border-color="#e5dfd4" border-width="1px" padding="14px 0" />
+      <mj-text align="center" font-size="13px"><a href="{{ links.whatsapp }}">WhatsApp</a> &nbsp;&middot;&nbsp; <a href="{{ links.facebook }}">Facebook</a> &nbsp;&middot;&nbsp; <a href="{{ links.instagram }}">Instagram</a> &nbsp;&middot;&nbsp; <a href="{{ links.linkedin }}">LinkedIn</a></mj-text>
+      <mj-text align="center" font-size="13px" color="#6d6a65" padding-top="0">{{ b.email }} &nbsp;&middot;&nbsp; WhatsApp {{ b.whatsapp }}</mj-text>
+    </mj-column>
+  </mj-section>
+
+  {% include '_footer.mjml.j2' %}
+</mj-body>
+</mjml>

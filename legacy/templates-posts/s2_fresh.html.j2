@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#e6f1e8;position:relative;overflow:hidden;font-family:'Nunito Sans','Segoe UI',sans-serif;color:#17402a}
+.rip{position:absolute;border-radius:50%;border:2px solid rgba(23,64,42,.10);left:50%;top:480px;transform:translate(-50%,-50%)}
+.top{position:absolute;left:64px;right:64px;top:54px;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+.top span:last-child{font-weight:600;letter-spacing:.12em;color:#4d7a5f;font-size:19px}
+.photo{position:absolute;left:40px;top:-20px;width:1000px;height:1000px;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.panel{position:absolute;left:0;right:0;bottom:0;height:470px;background:#1b5233}
+h1{position:absolute;left:64px;top:915px;font-family:'Lora',Georgia,serif;font-weight:600;font-size:{{ '50px' if long else '66px' }};color:#fff;line-height:1}
+.meta{position:absolute;left:66px;top:{{ '980px' if long else '995px' }};font-size:21px;color:#b9d9c4;letter-spacing:.04em}
+.desc{position:absolute;right:64px;top:924px;width:{{ '300px' if long else '360px' }};text-align:right;font-family:'Lora',Georgia,serif;font-style:italic;font-size:22px;line-height:1.35;color:#b9d9c4}
+.tiles{position:absolute;left:64px;right:64px;top:1040px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px}
+.t{border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:18px 22px;color:#fff;height:196px}
+.t.hi{background:#e6f1e8;color:#17402a;border-color:#e6f1e8}
+.lab{font-size:16px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;opacity:.85}
+.val{font-family:'Lora',Georgia,serif;font-weight:600;font-size:52px;margin-top:6px;line-height:1.05}
+.sub{font-size:16px;line-height:1.35;margin-top:6px;opacity:.92}
+.foot{position:absolute;left:64px;right:64px;bottom:34px;display:flex;justify-content:space-between;font-size:17px;letter-spacing:.1em;color:#b9d9c4;text-transform:uppercase}
+</style></head><body>
+{% for r in [320,440,560,690,830,980] %}<div class="rip" style="width:{{r*2}}px;height:{{r*2}}px"></div>{% endfor %}
+<div class="top"><span>{{ p.line }}</span><span>{{ p.format }}</span></div>
+<img class="photo" src="{{ img }}">
+<div class="panel"></div>
+<h1>{{ p.name }}</h1>
+<div class="meta">{{ p.size }}</div>
+<div class="desc">{{ p.description }}</div>
+<div class="tiles">
+ <div class="t"><div class="lab">Single bottle</div><div class="val">{{ px.single }}</div></div>
+ <div class="t hi"><div class="lab">Box of 12</div><div class="val">{{ px.box }}</div><div class="sub">{{ px.box_unit }} per bottle when purchasing a box of 12. Save {{ px.save }} compared with individual purchases.</div></div>
+ <div class="t"><div class="lab">5 litre</div><div class="val">{{ px.litre }}</div><div class="sub">{{ five_note }}</div></div>
+</div>
+<div class="foot"><span>{{ b.name }}</span><span>WhatsApp {{ b.whatsapp }}</span></div>
+</body></html>

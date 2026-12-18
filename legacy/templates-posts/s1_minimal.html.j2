@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fff;position:relative;overflow:hidden;font-family:'Jost','Segoe UI',sans-serif;color:#1d1d1b}
+.top{position:absolute;left:70px;right:70px;top:62px;display:flex;justify-content:space-between;font-size:20px;letter-spacing:.42em;text-transform:uppercase;font-weight:400}
+.top span:last-child{color:#8a8782}
+.photo{position:absolute;left:70px;top:0;width:940px;height:940px;mix-blend-mode:multiply}
+.shadow{position:absolute;left:340px;top:786px;width:400px;height:34px;background:radial-gradient(ellipse at center,rgba(0,0,0,.16),rgba(0,0,0,0) 70%)}
+h1{position:absolute;left:70px;top:845px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:{{ '68px' if long else '96px' }};line-height:1;letter-spacing:-.01em}
+.meta{position:absolute;left:74px;top:{{ '935px' if long else '960px' }};font-size:21px;letter-spacing:.2em;text-transform:uppercase;color:#6d6a65}
+.desc{position:absolute;right:70px;top:862px;width:330px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:27px;line-height:1.3;color:#8a8782;text-align:right}
+.prices{position:absolute;left:70px;right:70px;top:1030px;display:grid;grid-template-columns:1fr 1.6fr 1fr;border-top:1px solid #1d1d1b}
+.col{padding:26px 0 0 0}
+.col+.col{padding-left:30px;border-left:1px solid #d9d6d0}
+.lab{font-size:17px;letter-spacing:.3em;text-transform:uppercase;color:#6d6a65;font-weight:500}
+.val{font-family:'Cormorant Garamond',Georgia,serif;font-size:62px;line-height:1.05;margin-top:8px}
+.sub{font-size:18px;line-height:1.4;color:#55524d;margin-top:8px;font-weight:300}
+.foot{position:absolute;left:70px;right:70px;bottom:44px;display:flex;justify-content:space-between;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#8a8782}
+</style></head><body>
+<div class="top"><span>{{ p.line }}</span><span>{{ p.format }}</span></div>
+<div class="shadow"></div>
+<img class="photo" src="{{ img }}">
+<h1>{{ p.name }}</h1>
+<div class="meta">{{ p.size }}</div>
+<div class="desc">{{ p.description }}</div>
+<div class="prices">
+ <div class="col"><div class="lab">Single bottle</div><div class="val">{{ px.single }}</div></div>
+ <div class="col"><div class="lab">Box of 12</div><div class="val">{{ px.box }}</div><div class="sub">{{ px.box_unit }} per bottle when purchasing a box of 12. Save {{ px.save }} compared with individual purchases.</div></div>
+ <div class="col"><div class="lab">5 litre</div><div class="val">{{ px.litre }}</div><div class="sub">{{ five_note }}</div></div>
+</div>
+<div class="foot"><span>{{ b.name }}</span><span>WhatsApp {{ b.whatsapp }}</span></div>
+</body></html>
