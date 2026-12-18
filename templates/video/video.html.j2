@@ -22,53 +22,63 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--m2)}
 .chip.fill{background:var(--c);color:var(--m)}
 .chip.line{border:3px solid var(--c);color:var(--c)}
 #bottle{left:540px;top:1100px;height:1000px;width:auto;filter:drop-shadow(0 40px 36px rgba(20,0,6,.5))}
+#big{left:540px;top:1100px;height:900px;width:auto;filter:drop-shadow(0 40px 36px rgba(20,0,6,.5))}
 .mini{position:absolute;height:250px;width:auto;filter:drop-shadow(0 14px 12px rgba(20,0,6,.45))}
 #glow{left:140px;top:640px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(217,222,155,.34),rgba(217,222,155,0) 68%)}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
 
-  <div id="glow" class="abs clip" data-start="0" data-duration="15" data-track-index="0"></div>
-  <img id="fern" class="abs clip" data-start="0" data-duration="15" data-track-index="1" src="assets/fern.png" alt="" style="left:-260px;top:1030px;height:980px;width:auto;filter:drop-shadow(0 24px 22px rgba(20,0,6,.45))">
-  <img id="euc" class="abs clip" data-start="0" data-duration="15" data-track-index="2" src="assets/eucalyptus.png" alt="" style="left:640px;top:1330px;height:560px;width:auto;filter:drop-shadow(0 20px 18px rgba(20,0,6,.4))">
-  <img id="bottle" class="abs clip" data-start="0" data-duration="15" data-track-index="3" src="assets/multipurpose.png" alt="DESIRE Multipurpose Cleaner, Fresh Scent">
+  <div id="glow" class="abs clip" data-start="0" data-duration="25" data-track-index="0"></div>
+  <img id="fern" class="abs clip" data-start="0" data-duration="25" data-track-index="1" src="assets/fern.png" alt="" style="left:-260px;top:1030px;height:980px;width:auto;filter:drop-shadow(0 24px 22px rgba(20,0,6,.45))">
+  <img id="euc" class="abs clip" data-start="0" data-duration="25" data-track-index="2" src="assets/eucalyptus.png" alt="" style="left:640px;top:1330px;height:560px;width:auto;filter:drop-shadow(0 20px 18px rgba(20,0,6,.4))">
+  <img id="bottle" class="abs clip" data-start="0" data-duration="25" data-track-index="3" src="assets/multipurpose.png" alt="DESIRE Multipurpose Cleaner, Fresh Scent, 750 ml">
+  <img id="big" class="abs clip" data-start="0" data-duration="25" data-track-index="4" src="assets/multipurpose-5l.png" alt="DESIRE Multipurpose Cleaner, Fresh Scent, 5 litre">
 
-  <div id="s1" class="scene clip" data-start="0" data-duration="3.5" data-track-index="4">
-    <img id="logo1" class="abs" src="assets/logo.png" alt="DESIRE" style="left:540px;top:130px;height:190px;width:auto;transform:translateX(-50%);border-radius:28px;box-shadow:0 14px 30px rgba(20,0,6,.4)">
-    <div class="mask" style="top:372px;height:80px"><span id="s1a" class="cap" style="font-size:54px;line-height:80px">Multipurpose Cleaner</span></div>
-    <div id="s1pill" class="chip fill" style="left:540px;top:1640px;transform:translateX(-50%)">FRESH SCENT</div>
+  <div id="s1" class="scene clip" data-start="0" data-duration="3.5" data-track-index="5">
+    <img id="logo1" class="abs" src="assets/logo.png" alt="DESIRE" style="left:540px;top:110px;height:240px;width:auto;transform:translateX(-50%);border-radius:34px;box-shadow:0 14px 30px rgba(20,0,6,.4)">
+    <div class="mask" style="top:392px;height:80px"><span id="s1a" class="cap" style="font-size:54px;line-height:80px">Multipurpose Cleaner</span></div>
+    <div id="s1pill" class="chip fill" style="left:540px;top:1640px;transform:translateX(-50%)">FRESH SCENT &middot; 750 ML</div>
   </div>
 
-  <div id="s2" class="scene clip" data-start="3.5" data-duration="3" data-track-index="5">
+  <div id="s2" class="scene clip" data-start="3.5" data-duration="3" data-track-index="6">
     <div class="mask" style="top:330px;height:64px"><span id="s2a" class="cap lime" style="font-size:44px;line-height:64px">Single bottle</span></div>
     <div class="mask" style="top:400px;height:340px"><span id="s2b" class="big" style="font-size:330px;line-height:340px">{{ px.single }}</span></div>
-    <div class="mask" style="top:752px;height:56px"><span id="s2c" class="cap" style="font-size:36px;line-height:56px;letter-spacing:9px">Per bottle &middot; Fresh scent</span></div>
+    <div class="mask" style="top:752px;height:56px"><span id="s2c" class="cap" style="font-size:36px;line-height:56px;letter-spacing:9px">750 ml &middot; Fresh scent</span></div>
   </div>
 
-  <div id="s3" class="scene clip" data-start="6.5" data-duration="3.5" data-track-index="6">
-    <div class="mask" style="top:240px;height:96px"><span id="s3a" class="cap lime" style="font-size:72px;line-height:96px;letter-spacing:14px">Box of 12</span></div>
-    <div class="mask" style="top:340px;height:240px"><span id="s3b" class="big" style="font-size:230px;line-height:240px">{{ px.box }}</span></div>
-    <div id="s3c1" class="chip fill" style="left:130px;top:628px">{{ px.box_unit }} PER BOTTLE</div>
-    <div id="s3c2" class="chip line" style="left:640px;top:628px">SAVE {{ px.save }}</div>
-    <div id="s3d" class="abs" style="left:0;top:752px;width:1080px;text-align:center;font-weight:700;font-size:32px;letter-spacing:4px;opacity:.85"><span style="text-decoration:line-through">{{ px.box_normal }}</span> &nbsp;bought one by one</div>
+  <div id="s3" class="scene clip" data-start="6.5" data-duration="6" data-track-index="7">
+    <div class="mask" style="top:300px;height:70px"><span id="s3h" class="cap lime" style="font-size:42px;line-height:70px;letter-spacing:10px">One cleaner for</span></div>
+    {% for u in uses %}
+    <div class="mask" style="top:400px;height:200px"><span class="big w3" style="font-size:165px;line-height:200px;text-transform:uppercase">{{ u }}</span></div>
+    {% endfor %}
+    <div class="mask" style="top:400px;height:200px"><span id="s3last" class="big lime w3" style="font-size:130px;line-height:200px">AND SO MUCH MORE</span></div>
+  </div>
+
+  <div id="s4" class="scene clip" data-start="12.5" data-duration="3.5" data-track-index="8">
+    <div class="mask" style="top:240px;height:96px"><span id="s4a" class="cap lime" style="font-size:72px;line-height:96px;letter-spacing:14px">Box of 12</span></div>
+    <div class="mask" style="top:340px;height:240px"><span id="s4b" class="big" style="font-size:230px;line-height:240px">{{ px.box }}</span></div>
+    <div id="s4c1" class="chip fill" style="left:130px;top:628px">{{ px.box_unit }} PER BOTTLE</div>
+    <div id="s4c2" class="chip line" style="left:640px;top:628px">SAVE {{ px.save }}</div>
+    <div id="s4d" class="abs" style="left:0;top:752px;width:1080px;text-align:center;font-weight:700;font-size:32px;letter-spacing:4px;opacity:.85"><span style="text-decoration:line-through">{{ px.box_normal }}</span> &nbsp;bought one by one</div>
     {% for i in range(12) %}
-    <img class="mini m3" src="assets/multipurpose.png" alt="" style="left:{{ 115 + (i % 4) * 220 }}px;top:{{ 860 + (i // 4) * 285 }}px">
+    <img class="mini m4" src="assets/multipurpose.png" alt="" style="left:{{ 115 + (i % 4) * 220 }}px;top:{{ 860 + (i // 4) * 285 }}px">
     {% endfor %}
   </div>
 
-  <div id="s4" class="scene clip" data-start="10" data-duration="2.5" data-track-index="7">
-    <div id="ring" class="abs" style="left:190px;top:590px;width:700px;height:700px;border-radius:50%;border:4px solid var(--c);opacity:.5"></div>
-    <div class="mask" style="top:640px;height:120px"><span id="s4a" class="cap lime" style="font-size:56px;line-height:120px;letter-spacing:8px">5-Litre container</span></div>
-    <div class="mask" style="top:770px;height:340px"><span id="s4b" class="big" style="font-size:330px;line-height:340px">{{ px.litre }}</span></div>
-    <div class="mask" style="top:1150px;height:60px"><span id="s4c" class="cap" style="font-size:30px;line-height:60px;letter-spacing:6px;opacity:.8">{{ five_note }}</span></div>
+  <div id="s5" class="scene clip" data-start="16" data-duration="4.5" data-track-index="9">
+    <div id="ring" class="abs" style="left:140px;top:880px;width:800px;height:800px;border-radius:50%;border:4px solid var(--c);opacity:.5"></div>
+    <div class="mask" style="top:280px;height:90px"><span id="s5a" class="cap lime" style="font-size:56px;line-height:90px;letter-spacing:8px">5-Litre container</span></div>
+    <div class="mask" style="top:370px;height:310px"><span id="s5b" class="big" style="font-size:300px;line-height:310px">{{ px.litre }}</span></div>
+    <div class="mask" style="top:704px;height:60px"><span id="s5c" class="cap" style="font-size:30px;line-height:60px;letter-spacing:6px;opacity:.85">{{ five_note }}</span></div>
   </div>
 
-  <div id="s5" class="scene clip" data-start="12.5" data-duration="2.5" data-track-index="8">
-    <img id="logo5" class="abs" src="assets/logo.png" alt="DESIRE" style="left:540px;top:150px;height:190px;width:auto;transform:translateX(-50%);border-radius:28px;box-shadow:0 14px 30px rgba(20,0,6,.4)">
-    <div class="mask" style="top:410px;height:130px"><span id="s5a" class="big" style="font-size:118px;line-height:130px;letter-spacing:-2px">MAKE ROOM</span></div>
-    <div class="mask" style="top:540px;height:130px"><span id="s5b" class="big lime" style="font-size:118px;line-height:130px;letter-spacing:-2px">FOR DESIRE</span></div>
-    <div id="s5c" class="abs" style="left:0;top:1770px;width:1080px;text-align:center;font-weight:800;font-size:38px;letter-spacing:6px">{{ b.whatsapp }}</div>
+  <div id="s6" class="scene clip" data-start="20.5" data-duration="4.5" data-track-index="10">
+    <img id="logo6" class="abs" src="assets/logo.png" alt="DESIRE" style="left:540px;top:110px;height:220px;width:auto;transform:translateX(-50%);border-radius:32px;box-shadow:0 14px 30px rgba(20,0,6,.4)">
+    <div class="mask" style="top:370px;height:130px"><span id="s6a" class="big" style="font-size:118px;line-height:130px;letter-spacing:-2px">MAKE ROOM</span></div>
+    <div class="mask" style="top:500px;height:130px"><span id="s6b" class="big lime" style="font-size:118px;line-height:130px;letter-spacing:-2px">FOR DESIRE</span></div>
+    <div id="s6c" class="chip fill" style="left:540px;top:1700px;transform:translateX(-50%);font-size:40px">WHATSAPP {{ b.whatsapp }}</div>
   </div>
 
 </div>
@@ -78,15 +88,16 @@ var tl = gsap.timeline({ paused: true });
 var E = "power3.out", EB = "back.out(1.5)", EX = "expo.out", EI = "power2.in";
 
 gsap.set("#bottle", { xPercent: -50, yPercent: -50, y: 1500, rotation: -8, transformOrigin: "50% 50%" });
+gsap.set("#big", { xPercent: -50, yPercent: -50, y: 1700, transformOrigin: "50% 50%" });
 gsap.set("#glow", { opacity: 0, scale: .6 });
-gsap.set(["#s1a","#s2a","#s2b","#s2c","#s3a","#s3b","#s4a","#s4b","#s4c","#s5a","#s5b"], { yPercent: 115 });
-gsap.set(["#logo1","#logo5"], { opacity: 0, scale: .6, y: -40, transformOrigin: "50% 50%" });
+gsap.set(["#s1a","#s2a","#s2b","#s2c","#s3h","#s4a","#s4b","#s5a","#s5b","#s5c","#s6a","#s6b",".w3"], { yPercent: 115 });
+gsap.set(["#logo1","#logo6"], { opacity: 0, scale: .6, y: -40, transformOrigin: "50% 50%" });
 gsap.set("#s1pill", { opacity: 0, y: 40 });
-gsap.set(["#s3c1","#s3c2"], { opacity: 0, y: 30 });
-gsap.set("#s3d", { opacity: 0 });
-gsap.set(".m3", { opacity: 0, y: 120, scale: .7 });
+gsap.set(["#s4c1","#s4c2"], { opacity: 0, y: 30 });
+gsap.set("#s4d", { opacity: 0 });
+gsap.set(".m4", { opacity: 0, y: 120, scale: .7 });
 gsap.set("#ring", { scale: .4, opacity: 0 });
-gsap.set("#s5c", { opacity: 0, y: 30 });
+gsap.set("#s6c", { opacity: 0, y: 30 });
 gsap.set("#fern", { x: -420, rotation: 22, transformOrigin: "30% 100%", opacity: 0 });
 gsap.set("#euc", { x: 420, rotation: -20, transformOrigin: "80% 100%", opacity: 0 });
 
@@ -94,10 +105,10 @@ gsap.set("#euc", { x: 420, rotation: -20, transformOrigin: "80% 100%", opacity: 
 tl.to("#glow", { opacity: 1, scale: 1, duration: 1.6, ease: E }, 0);
 tl.to("#fern", { x: 0, rotation: 8, opacity: 1, duration: 1.4, ease: E }, 0.1);
 tl.to("#euc", { x: 0, rotation: -6, opacity: 1, duration: 1.4, ease: E }, 0.3);
-tl.to("#fern", { rotation: 4, duration: 3, ease: "sine.inOut" }, 1.6);
-tl.to("#euc", { rotation: -2, duration: 3, ease: "sine.inOut" }, 1.8);
+tl.to("#fern", { rotation: 4, duration: 4, ease: "sine.inOut" }, 1.6);
+tl.to("#euc", { rotation: -2, duration: 4, ease: "sine.inOut" }, 1.8);
 
-/* S1 */
+/* S1 intro */
 tl.to("#bottle", { y: 0, rotation: 0, duration: 1.2, ease: EB }, 0.35);
 tl.to("#logo1", { opacity: 1, scale: 1, y: 0, duration: .7, ease: EB }, 0.5);
 tl.to("#s1a", { yPercent: 0, duration: .7, ease: EX }, 1.0);
@@ -105,45 +116,58 @@ tl.to("#s1pill", { opacity: 1, y: 0, duration: .6, ease: E }, 1.6);
 tl.to("#bottle", { y: -18, duration: 1.1, ease: "sine.inOut" }, 1.7);
 tl.to(["#logo1","#s1a","#s1pill"], { opacity: 0, duration: .3, ease: EI }, 3.2);
 
-/* S2 */
-tl.to("#bottle", { x: 0, y: 190, scale: .82, rotation: 5, duration: .9, ease: "power3.inOut" }, 3.3);
+/* S2 single price */
+tl.to("#bottle", { y: 190, scale: .82, rotation: 5, duration: .9, ease: "power3.inOut" }, 3.3);
 tl.to("#s2a", { yPercent: 0, duration: .55, ease: EX }, 3.7);
 tl.to("#s2b", { yPercent: 0, duration: .75, ease: EX }, 3.85);
 tl.to("#s2c", { yPercent: 0, duration: .55, ease: EX }, 4.2);
 tl.to("#bottle", { rotation: 0, y: 170, duration: 1.4, ease: "sine.inOut" }, 4.4);
-tl.to(["#s2a","#s2b","#s2c"], { yPercent: -115, duration: .45, ease: EI }, 6.0);
+tl.to(["#s2a","#s2b","#s2c"], { yPercent: -115, duration: .4, ease: EI }, 6.1);
 
-/* S3 */
-tl.to("#bottle", { y: 1700, rotation: 12, opacity: 0, duration: .6, ease: EI }, 6.0);
-tl.to("#s3a", { yPercent: 0, duration: .55, ease: EX }, 6.7);
-tl.to("#s3b", { yPercent: 0, duration: .75, ease: EX }, 6.85);
-tl.to("#s3c1", { opacity: 1, y: 0, duration: .5, ease: E }, 7.25);
-tl.to("#s3c2", { opacity: 1, y: 0, duration: .5, ease: E }, 7.4);
-tl.to("#s3d", { opacity: .85, duration: .5, ease: E }, 7.55);
-tl.to(".m3", { opacity: 1, y: 0, scale: 1, duration: .55, ease: EB, stagger: .06 }, 7.2);
-tl.to("#fern", { opacity: .0, duration: .5, ease: EI }, 6.4);
-tl.to("#euc", { opacity: .0, duration: .5, ease: EI }, 6.4);
-tl.to(["#s3a","#s3b"], { yPercent: -115, duration: .4, ease: EI }, 9.55);
-tl.to(["#s3c1","#s3c2","#s3d",".m3"], { opacity: 0, duration: .4, ease: EI }, 9.55);
+/* S3 uses: kinetic words, bottle settles low */
+tl.to("#bottle", { y: 360, scale: .7, rotation: -3, duration: .8, ease: "power3.inOut" }, 6.2);
+tl.to("#s3h", { yPercent: 0, duration: .5, ease: EX }, 6.8);
+var t0 = 7.3, gap = 1.0;
+document.querySelectorAll(".w3").forEach(function (el, i) {
+  var last = i === document.querySelectorAll(".w3").length - 1;
+  tl.to(el, { yPercent: 0, duration: .5, ease: EX }, t0 + i * gap);
+  if (!last) tl.to(el, { yPercent: -115, duration: .35, ease: EI }, t0 + i * gap + .65);
+});
+tl.to("#bottle", { rotation: 3, duration: 5, ease: "sine.inOut" }, 7.0);
+tl.to(["#s3h", "#s3last"], { yPercent: -115, duration: .4, ease: EI }, 12.05);
+tl.to("#bottle", { y: 1700, opacity: 0, duration: .5, ease: EI }, 12.0);
+tl.to(["#fern","#euc"], { opacity: 0, duration: .5, ease: EI }, 12.0);
 
-/* S4 */
-tl.to("#ring", { scale: 1, opacity: .5, duration: 1.0, ease: EX }, 10.1);
-tl.to("#s4a", { yPercent: 0, duration: .55, ease: EX }, 10.3);
-tl.to("#s4b", { yPercent: 0, duration: .75, ease: EX }, 10.45);
-tl.to("#s4c", { yPercent: 0, duration: .5, ease: EX }, 10.9);
-tl.to(["#s4a","#s4b","#s4c"], { yPercent: -115, duration: .4, ease: EI }, 12.05);
-tl.to("#ring", { scale: 1.6, opacity: 0, duration: .5, ease: EI }, 12.0);
+/* S4 box of 12 */
+tl.to("#s4a", { yPercent: 0, duration: .55, ease: EX }, 12.7);
+tl.to("#s4b", { yPercent: 0, duration: .75, ease: EX }, 12.85);
+tl.to("#s4c1", { opacity: 1, y: 0, duration: .5, ease: E }, 13.25);
+tl.to("#s4c2", { opacity: 1, y: 0, duration: .5, ease: E }, 13.4);
+tl.to("#s4d", { opacity: .85, duration: .5, ease: E }, 13.55);
+tl.to(".m4", { opacity: 1, y: 0, scale: 1, duration: .55, ease: EB, stagger: .06 }, 13.2);
+tl.to(["#s4a","#s4b"], { yPercent: -115, duration: .4, ease: EI }, 15.55);
+tl.to(["#s4c1","#s4c2","#s4d",".m4"], { opacity: 0, duration: .4, ease: EI }, 15.55);
 
-/* S5 */
-tl.set("#bottle", { x: 0, scale: .62, rotation: 0, opacity: 1, y: 1500 }, 12.4);
-tl.to("#bottle", { y: 330, duration: .9, ease: EB }, 12.5);
-tl.to("#fern", { opacity: 1, duration: .8, ease: E }, 12.5);
-tl.to("#euc", { opacity: 1, duration: .8, ease: E }, 12.5);
-tl.to("#logo5", { opacity: 1, scale: 1, y: 0, duration: .7, ease: EB }, 12.6);
-tl.to("#s5a", { yPercent: 0, duration: .7, ease: EX }, 12.9);
-tl.to("#s5b", { yPercent: 0, duration: .7, ease: EX }, 13.1);
-tl.to("#s5c", { opacity: 1, y: 0, duration: .6, ease: E }, 13.6);
-tl.to({}, { duration: .01 }, 14.99);
+/* S5 5 litre */
+tl.to("#ring", { scale: 1, opacity: .5, duration: 1.0, ease: EX }, 16.1);
+tl.to("#big", { y: 180, duration: 1.0, ease: EB }, 16.1);
+tl.to("#s5a", { yPercent: 0, duration: .55, ease: EX }, 16.4);
+tl.to("#s5b", { yPercent: 0, duration: .75, ease: EX }, 16.55);
+tl.to("#s5c", { yPercent: 0, duration: .5, ease: EX }, 17.0);
+tl.to("#big", { y: 165, duration: 2.2, ease: "sine.inOut" }, 17.4);
+tl.to(["#s5a","#s5b","#s5c"], { yPercent: -115, duration: .4, ease: EI }, 20.1);
+tl.to("#ring", { scale: 1.6, opacity: 0, duration: .5, ease: EI }, 20.0);
+
+/* S6 closing: both bottles */
+tl.to("#big", { x: 190, y: -20, scale: .85, duration: .9, ease: "power3.inOut" }, 20.2);
+tl.set("#bottle", { x: -190, scale: .6, rotation: 0, opacity: 1, y: 1500 }, 20.3);
+tl.to("#bottle", { y: 40, duration: .9, ease: EB }, 20.5);
+tl.to(["#fern","#euc"], { opacity: 1, duration: .8, ease: E }, 20.5);
+tl.to("#logo6", { opacity: 1, scale: 1, y: 0, duration: .7, ease: EB }, 20.6);
+tl.to("#s6a", { yPercent: 0, duration: .7, ease: EX }, 20.9);
+tl.to("#s6b", { yPercent: 0, duration: .7, ease: EX }, 21.1);
+tl.to("#s6c", { opacity: 1, y: 0, duration: .6, ease: E }, 21.7);
+tl.to({}, { duration: .01 }, 24.99);
 
 window.__timelines["main"] = tl;
 tl.seek(0);

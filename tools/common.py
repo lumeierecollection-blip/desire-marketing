@@ -7,7 +7,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 pricing = json.loads((ROOT / "data/pricing.json").read_text(encoding="utf-8"))
 catalog = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
-FIVE_NOTE = "[5 L product to be confirmed]"
+FIVE_NOTE = "MULTIPURPOSE CLEANER, FRESH SCENT"
 
 
 def zar(n):

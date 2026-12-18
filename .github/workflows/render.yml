@@ -51,7 +51,7 @@ jobs:
         working-directory: video
         run: |
           npx --yes hyperframes@0.10.46 check || echo "check reported issues"
-          npx --yes hyperframes@0.10.46 snapshot --at 0.5,1.5,2.6,4.2,5.5,7.0,8.6,9.8,11.0,12.0,13.0,14.5
+          npx --yes hyperframes@0.10.46 snapshot --at 0.5,1.5,2.6,4.2,5.5,7.4,8.4,9.4,11.6,13.6,14.8,17.0,19.0,21.5,24.0
           mkdir -p ../out/video
           npx --yes hyperframes@0.10.46 render -f 30 -q standard -o ../out/video/desire-multipurpose.mp4
       - uses: actions/upload-artifact@v4

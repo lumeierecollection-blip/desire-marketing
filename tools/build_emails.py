@@ -7,9 +7,9 @@ from common import FIVE_NOTE, ROOT, catalog, prices, products, shoot
 
 LINKS = {
     "web": "#view-in-browser-link-tbc",
-    "whatsapp": "https://wa.me/WHATSAPP_NUMBER_TBC",
-    "quote": "https://wa.me/WHATSAPP_NUMBER_TBC?text=Quotation%20request",
-    "enquiry": "https://wa.me/WHATSAPP_NUMBER_TBC?text=Individual%20purchase%20enquiry",
+    "whatsapp": "https://wa.me/27823076759",
+    "quote": "https://wa.me/27823076759?text=Quotation%20request",
+    "enquiry": "https://wa.me/27823076759?text=Individual%20purchase%20enquiry",
     "facebook": "https://facebook.com/FACEBOOK_PAGE_TBC",
     "instagram": "https://instagram.com/INSTAGRAM_HANDLE_TBC",
     "linkedin": "https://linkedin.com/company/LINKEDIN_PAGE_TBC",

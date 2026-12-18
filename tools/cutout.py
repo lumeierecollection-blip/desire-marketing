@@ -9,7 +9,7 @@ if __name__ == "__main__":
     out_dir = ROOT / "assets/cutout"
     out_dir.mkdir(parents=True, exist_ok=True)
     made = []
-    for p in catalog["products"]:
+    for p in catalog["products"] + [catalog["five_litre_product"]]:
         src = Image.open(ROOT / "assets" / p["photo"]).convert("RGB")
         cut = remove(src, session=session, post_process_mask=True)
         alpha = cut.getchannel("A").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
