@@ -55,7 +55,7 @@ body{background:var(--c);color:var(--m)}
 
 {% elif tile == 'T4' %}
 <div class="logo">[Logo]</div>
-<div class="ring" style="left:-360px;top:-80px;width:1100px;height:1100px;border-width:44px;border-color:var(--m)"></div>
+<div class="ring" style="left:-420px;top:60px;width:1100px;height:1100px;border-width:44px;border-color:var(--m)"></div>
 <div class="pill" style="left:50px;top:470px;width:470px;height:150px;background:var(--m);color:var(--w)">Fresh Scent</div>
 <div class="pill" style="left:50px;top:650px;width:470px;height:150px;background:var(--m);color:var(--w)">{{ p.name }}</div>
 <div class="pill" style="left:50px;top:830px;width:470px;height:150px;background:var(--m);color:var(--w)">{{ px.single }} per bottle</div>
@@ -66,7 +66,7 @@ body{background:var(--c);color:var(--m)}
 <div class="logo">[Logo]</div>
 <div class="panel" style="left:70px;top:170px;width:940px;height:380px;background:#fff;border-radius:80px"></div>
 <h1 class="abs" style="left:380px;top:210px;font-size:112px;line-height:1.02;color:var(--m)">Best for<br>Home</h1>
-<div class="panel" style="left:330px;top:600px;width:680px;height:650px;background:var(--c);border-radius:90px"></div>
+<div class="panel" style="left:330px;top:600px;width:680px;height:470px;background:var(--c);border-radius:90px"></div>
 <div class="abs" style="left:400px;top:650px;width:560px;color:var(--m)">
 <div style="font-weight:800;font-size:56px;font-family:'Playfair Display',serif">{{ px.single }} per bottle</div>
 <div class="txt" style="position:static;margin-top:22px;font-size:30px;color:var(--m)"><b>BOX OF 12 &middot; {{ px.box }}</b><br>{{ px.box_unit }} per bottle when purchasing a box of 12. Save {{ px.save }} compared with individual purchases.</div>
@@ -83,8 +83,8 @@ body{background:var(--c);color:var(--m)}
 <div class="logo">[Logo]</div>
 <div class="ring" style="left:140px;top:300px;width:820px;height:820px;background:var(--c);border-width:0"></div>
 <h1 class="abs" style="left:64px;top:1230px;transform-origin:left top;transform:rotate(-90deg);font-size:100px;color:var(--c);white-space:nowrap">Best for Home</h1>
-<div class="abs" style="left:310px;top:1040px;width:620px;height:260px;border-radius:28px;background:linear-gradient(90deg,#d9c58a,#c4a965)"></div>
-<div class="abs" style="left:360px;top:880px;width:520px;height:190px;border-radius:24px;background:linear-gradient(90deg,#e5d49c,#cdb472)"></div>
+<div class="abs" style="left:310px;top:1040px;width:620px;height:260px;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(90,60,10,.07) 0 3px,rgba(255,255,255,.04) 3px 9px),linear-gradient(90deg,#d9c58a,#c4a965);box-shadow:0 26px 30px rgba(20,0,6,.4),inset 0 3px 0 rgba(255,255,255,.35)"></div>
+<div class="abs" style="left:360px;top:880px;width:520px;height:190px;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(90,60,10,.07) 0 3px,rgba(255,255,255,.04) 3px 9px),linear-gradient(90deg,#e5d49c,#cdb472);box-shadow:0 20px 26px rgba(20,0,6,.35),inset 0 3px 0 rgba(255,255,255,.4)"></div>
 {{ bottle(620,530,700,0) }}
 <div class="abs" style="left:300px;top:1090px;width:640px;font-size:26px;font-weight:800;letter-spacing:3px;color:#6b4f10;text-align:center">FRESH SCENT &middot; {{ px.single }}</div>
 
@@ -99,7 +99,7 @@ body{background:var(--c);color:var(--m)}
 {% elif tile == 'T9' %}
 <div class="logo">[Logo]</div>
 <div class="ring" style="left:-380px;top:760px;width:1400px;height:1400px;border-width:50px;border-color:var(--c)"></div>
-<div class="panel" style="left:60px;top:170px;width:560px;height:640px;background:var(--c);border-radius:100px"></div>
+<div class="panel" style="left:60px;top:170px;width:560px;height:520px;background:var(--c);border-radius:100px"></div>
 <h2 class="abs" style="left:100px;top:210px;width:480px;font-size:70px;color:var(--m)">Meet<br>{{ p.name }}</h2>
 <div class="txt" style="left:100px;top:470px;width:480px;color:var(--m);font-size:28px">[Product description to be supplied]. Fresh Scent. {{ p.format }}, {{ p.size }}.</div>
 {{ leaf('fern',830,520,820,14) }}
