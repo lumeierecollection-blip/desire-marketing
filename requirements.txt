@@ -2,3 +2,4 @@ rembg[cpu]
 pillow
 jinja2
 numpy
+scipy

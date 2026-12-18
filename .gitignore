@@ -2,3 +2,9 @@ node_modules/
 out/
 __pycache__/
 *.pyc
+video/index.html
+video/assets/
+video/renders/
+out-gh*/
+lf-test/
+ci/

@@ -34,6 +34,7 @@ if __name__ == "__main__":
     run("build_emails.py")
     run("build_posts.py")
     run("build_campaign.py")
+    run("build_video.py")
     posts = sorted((ROOT / "out/posts").glob("*.png"))
     sheet(posts, 5, (480, 480), ROOT / "out/posts-comparison.png")
     emails = sorted((ROOT / "out/emails").glob("*-desktop.png"))

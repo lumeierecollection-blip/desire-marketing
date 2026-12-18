@@ -45,3 +45,20 @@ jobs:
             out/emails-comparison.png
             out/debug-cutouts.png
           retention-days: 14
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Check, preview frames and render video (HyperFrames)
+        working-directory: video
+        run: |
+          npx --yes hyperframes@0.10.46 check || echo "check reported issues"
+          npx --yes hyperframes@0.10.46 snapshot --at 0.5,1.5,2.6,4.2,5.5,7.0,8.6,9.8,11.0,12.0,13.0,14.5
+          mkdir -p ../out/video
+          npx --yes hyperframes@0.10.46 render -f 30 -q standard -o ../out/video/desire-multipurpose.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desire-video
+          path: |
+            out/video
+            video/snapshots
+          retention-days: 14
