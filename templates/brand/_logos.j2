@@ -1,0 +1,4 @@
+{% macro logoA() %}<div class="lgA"><div class="sp">{{ sprig() }}</div><div class="wm">Desire</div></div>{% endmacro %}
+{% macro logoB() %}<div class="lgB"><div class="wm">DES<span class="li">{{ leaf_i() }}</span>RE</div><div class="sub">HOME CARE</div></div>{% endmacro %}
+{% macro logoC() %}<div class="lgC"><div class="se">{{ seal() }}</div><div class="wm">DESIRE</div><div class="sub">HOME CARE</div></div>{% endmacro %}
+{% macro logo(id) %}{% if id == 'A' %}{{ logoA() }}{% elif id == 'B' %}{{ logoB() }}{% else %}{{ logoC() }}{% endif %}{% endmacro %}

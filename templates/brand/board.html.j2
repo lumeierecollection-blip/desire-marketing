@@ -1,0 +1,69 @@
+{% import '_logos.j2' as L %}<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:wght@500;600&family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+{% include '_css.j2' %}
+:root{--bg:{{ o.bg }};--ink:{{ o.ink }};--acc:{{ o.acc }}}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Jost',sans-serif;background:linear-gradient(180deg,{{ o.stage }} 0%,{{ o.stage }} 70%,{{ o.stage2 }} 100%)}
+.logo{position:absolute;left:0;top:46px;width:1080px;display:flex;justify-content:center;font-size:{{ 34 if o.id=='A' else (36 if o.id=='B' else 30) }}px;color:{{ '#2b1b1e' if o.id=='A' else ('#1d2b1f' if o.id=='B' else '#efe6d0') }};--bg:{{ o.stage }};--acc:{{ '#7a1627' if o.id=='A' else ('#4f6b3a' if o.id=='B' else '#c9a24d') }}}
+.floor{position:absolute;left:0;top:1212px;width:1080px;height:140px;background:rgba(0,0,0,.07)}
+.sh{position:absolute;top:1198px;height:34px;border-radius:50%;background:rgba(0,0,0,.32);filter:blur(12px)}
+.bw{position:absolute;top:{{ 1212 - 1247 * 0.74 }}px;height:1247px;transform:scale(.74);transform-origin:0 0}
+.bt{position:relative;width:100%;height:100%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.bt>img{position:absolute;inset:0;width:100%;height:100%}
+.lab{position:absolute;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;background:var(--lbg);color:var(--link);font-family:'Jost',sans-serif}
+.lab:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.02) 14%,rgba(255,255,255,.16) 30%,rgba(255,255,255,0) 48%,rgba(0,0,0,.06) 74%,rgba(0,0,0,.22))}
+.mp{left:-6px;top:450px;width:433px;height:530px;font-size:20.4px;padding:1.2em .8em}
+.st{left:84px;top:700px;width:322px;height:440px;font-size:16.1px;border-radius:161px 161px 22px 22px;padding:1.6em .6em 1.4em}
+.lab .logoslot{font-size:1em}
+.lab .ttl{font-weight:400;line-height:1.05}
+.lab .ext{letter-spacing:.3em;font-size:.62em;font-weight:500;margin-right:-.3em}
+.lab .uses{font-size:.56em;letter-spacing:.14em;opacity:.8}
+.lab .sz{font-size:.7em;letter-spacing:.2em;font-weight:500}
+.lab .rule{width:3em;height:1.5px;background:var(--lacc)}
+.lab .wmk{position:absolute;opacity:.07;width:120%;left:-10%;top:30%;z-index:0}
+.lab>*{position:relative;z-index:1}
+.cap{position:absolute;left:0;bottom:30px;width:1080px;text-align:center;font-size:20px;letter-spacing:4px;color:{{ '#2b1b1e' if o.id!='C' else '#efe6d0' }};opacity:.78}
+.cap small{display:block;margin-top:8px;font-size:14px;letter-spacing:2px;opacity:.8}
+{% if o.id == 'A' %}
+.lab{--lbg:#ece0d6;--link:#2b1b1e;--lacc:#7a1627}
+.lab .ttl{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.35em;letter-spacing:.01em}
+.lab .ext{color:#7a1627}
+.mp .lgA{font-size:1.15em}.st .lgA{font-size:1em}
+.st .ttl{font-size:2.1em}
+{% elif o.id == 'B' %}
+.lab{--lbg:#1d2b1f;--link:#f0e9d6;--lacc:#b9c79a;--bg:#1d2b1f}
+.lab .ttl{font-family:'Bodoni Moda',serif;font-size:1.7em;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.lab .ext{color:#b9c79a;font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;letter-spacing:.12em;font-size:.95em;text-transform:none}
+.mp .lgB{font-size:.9em}.st .lgB{font-size:.8em}
+.st .ttl{font-size:1.5em}
+{% else %}
+.lab{--lbg:#c9dccb;--link:#0f3b36;--lacc:#a8812f;--bg:#c9dccb;--acc:#a8812f;border:0}
+.lab .ttl{font-family:'Jost',sans-serif;font-weight:500;font-size:1.55em;letter-spacing:.26em;text-transform:uppercase;margin-right:-.26em}
+.lab .frame{position:absolute;inset:.7em;border:1.5px solid #a8812f;z-index:1;pointer-events:none;border-radius:inherit}
+.mp .lgC{font-size:.8em}.st .lgC{font-size:.7em}
+.st .ttl{font-size:1.4em}.st .frame{border-radius:150px 150px 14px 14px}
+{% endif %}
+</style></head><body>
+<div class="logo">{{ L.logo(o.id) }}</div>
+<div class="floor"></div>
+
+{% macro label(kind) %}
+{% set mp = kind == 'mp' %}
+<div class="lab {{ kind }}">
+{% if o.id == 'C' %}<div class="frame"></div>{% endif %}
+{% if o.id == 'B' %}<div class="wmk">{{ sprig() }}</div>{% endif %}
+{{ L.logo(o.id) }}
+<div class="rule"></div>
+<div class="ttl">{% if mp %}Multipurpose<br>Cleaner{% else %}Soft Touch{% endif %}</div>
+<div class="ext">{% if mp %}{% if o.id == 'B' %}Fresh Scent{% else %}FRESH SCENT{% endif %}{% else %}{% if o.id == 'B' %}Easy Clean{% else %}EASY CLEAN{% endif %}{% endif %}</div>
+{% if mp %}<div class="uses">carpets &middot; floors &middot; surfaces &middot; seats</div>{% endif %}
+<div class="sz">750 ml</div>
+</div>
+{% endmacro %}
+
+<div class="sh" style="left:200px;width:320px"></div>
+<div class="sh" style="left:575px;width:300px"></div>
+<div class="bw" style="left:189px;width:460px"><div class="bt" style="-webkit-mask-image:url(../../assets/concept/soft-touch-blank.png);mask-image:url(../../assets/concept/soft-touch-blank.png)"><img src="../../assets/concept/soft-touch-blank.png">{{ label('st') }}</div></div>
+<div class="bw" style="left:579px;width:421px"><div class="bt" style="-webkit-mask-image:url(../../assets/cutout/multipurpose.png);mask-image:url(../../assets/cutout/multipurpose.png)"><img src="../../assets/cutout/multipurpose.png">{{ label('mp') }}</div></div>
+<div class="cap">OPTION {{ o.id }} &nbsp;&middot;&nbsp; {{ o.name|upper }}<small>Concept mock-up on the real bottle photos. Not final print artwork.</small></div>
+</body></html>

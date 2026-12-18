@@ -1,0 +1,10 @@
+{% import '_logos.j2' as L %}<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+{% include '_css.j2' %}
+body{width:1080px;height:1620px;font-family:'Jost',sans-serif}
+.pn{position:relative;width:1080px;height:540px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-size:76px}
+.tag{position:absolute;left:40px;bottom:30px;font-size:20px;letter-spacing:3px;color:var(--ink);opacity:.7}
+</style></head><body>
+{% for o in opts %}<div class="pn" style="font-size:{{ 70 if o.id=="A" else (76 if o.id=="B" else 58) }}px;--bg:{{ o.bg }};--ink:{{ o.ink }};--acc:{{ o.acc }}">{{ L.logo(o.id) }}<div class="tag">LOGO {{ o.id }} &nbsp;{{ o.name }}</div></div>{% endfor %}
+</body></html>

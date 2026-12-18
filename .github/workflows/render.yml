@@ -39,6 +39,7 @@ jobs:
             out/campaign
             out/campaign-board.png
             out/infographic
+            out/brand
             out/debug-leaves.png
             out/emails
             out/email-assets
