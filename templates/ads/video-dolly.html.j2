@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#a9c3f4;font-family:'Poppins',sans-serif}
+.cam{position:absolute;inset:0;transform-origin:540px 1070px;background:radial-gradient(ellipse 900px 700px at 50% 38%,#cfe0fb 0%,#a9c3f4 60%,#8fb0ee 100%)}
+.mist{position:absolute;left:-100px;top:420px;width:1280px;height:520px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,0.55),rgba(255,255,255,0) 70%)}
+.layer{position:absolute;inset:0}
+.layer img{position:absolute;transform:translate(-50%,-50%) rotate(-9deg);filter:drop-shadow(14px 22px 16px rgba(30,50,120,0.28))}
+.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:90px;background:#fff;color:#b3121f;font-weight:800;font-size:34px;padding:18px 44px;border-radius:60px;white-space:nowrap;box-shadow:0 10px 24px rgba(20,30,90,0.35)}
+.pill span{font-weight:500;color:#34406a;margin-left:12px}
+</style></head><body>
+{% set P = [(300,250,640),(790,225,640),(-30,700,640),(1110,720,640),(540,1010,700),(130,1660,640),(960,1690,640),(560,1930,640)] %}
+<div class="cam">
+<div class="mist"></div>
+<div class="layer g1">{% for x,y,h in P %}<img src="../../assets/cutout/soft-touch.png" style="left:{{ x }}px;top:{{ y }}px;height:{{ h }}px">{% endfor %}</div>
+<div class="layer g2">{% for x,y,h in P %}<img src="../../assets/cutout/multipurpose.png" style="left:{{ x }}px;top:{{ y }}px;height:{{ h }}px">{% endfor %}</div>
+</div>
+<div class="pill">{{ px.single }} <span>Soft Touch &amp; Multipurpose &middot; WhatsApp {{ b.whatsapp }}</span></div>
+</body></html>

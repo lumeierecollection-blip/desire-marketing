@@ -1,29 +1,23 @@
 <!doctype html><html><head><meta charset="utf-8">{% include '_common.j2' %}
 <style>
-body{background:radial-gradient(ellipse 900px 800px at 50% 55%,#ff7a45 0%,#e8352f 55%,#a8101e 100%)}
-.rays{position:absolute;inset:0;background:radial-gradient(ellipse 500px 420px at 50% 48%,rgba(255,230,190,0.45),transparent 70%)}
-.t1{position:absolute;left:0;width:1080px;text-align:center;top:50px;font-size:34px;letter-spacing:8px;font-weight:600;color:#fff}
-.t2{position:absolute;left:0;width:1080px;text-align:center;top:104px;font-size:90px;font-weight:900;color:#fff;line-height:1;text-shadow:0 8px 24px rgba(90,0,10,0.4);letter-spacing:2px}
-.t3{position:absolute;left:0;width:1080px;text-align:center;top:268px;font-size:38px;font-weight:600;color:#ffe9d6}
-.floor{position:absolute;left:0;bottom:0;width:1080px;height:330px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,226,200,0.55) 100%)}
-.shadow{position:absolute;left:300px;bottom:228px;width:480px;height:50px;border-radius:50%;background:rgba(70,0,10,0.5);filter:blur(16px)}
-.bottle{position:absolute;left:50%;bottom:250px;height:820px;transform:translateX(-50%);filter:drop-shadow(0 24px 22px rgba(70,0,10,0.45))}
-.s{position:absolute;filter:drop-shadow(0 14px 12px rgba(70,0,10,0.45))}
-.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;background:#fff;color:#b3121f;font-weight:800;font-size:30px;padding:16px 40px;border-radius:60px;white-space:nowrap;box-shadow:0 10px 24px rgba(70,0,10,0.35)}
+body{background:#a8101e}
+.pile{position:absolute;inset:0;background:url('../../assets/photo/c-pile.jpg') center/cover}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg,#b3121f 0%,#c9161f 22%,rgba(220,30,40,0.55) 48%,rgba(120,0,15,0.15) 75%,rgba(60,0,10,0.45) 100%)}
+.t1{position:absolute;left:0;width:1080px;text-align:center;top:56px;font-size:34px;letter-spacing:8px;font-weight:600;color:#fff}
+.t2{position:absolute;left:0;width:1080px;text-align:center;top:108px;font-size:96px;font-weight:900;color:#fff;line-height:1;text-shadow:0 8px 24px rgba(90,0,10,0.5);letter-spacing:2px}
+.t3{position:absolute;left:0;width:1080px;text-align:center;top:222px;font-size:32px;font-weight:600;color:#ffe9d6}
+.shadow{position:absolute;left:290px;bottom:150px;width:500px;height:60px;border-radius:50%;background:rgba(30,0,5,0.7);filter:blur(18px)}
+.bottle{position:absolute;left:50%;bottom:160px;height:880px;transform:translateX(-50%);filter:drop-shadow(0 24px 22px rgba(40,0,8,0.55))}
+.front{position:absolute;left:0;bottom:0;width:1080px;height:230px;background:url('../../assets/photo/c-pile.jpg') center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;background:#fff;color:#b3121f;font-weight:800;font-size:30px;padding:16px 40px;border-radius:60px;white-space:nowrap;box-shadow:0 10px 24px rgba(40,0,8,0.5)}
 .pill span{font-weight:500;color:#5a1a20;margin-left:12px}
 </style></head><body>
-<div class="rays"></div>
-<img class="logo" style="left:46px;top:46px;height:76px;display:none" src="../../assets/logo-from-label.png">
+<div class="pile"></div><div class="tint"></div>
 <div class="t1">MULTIPURPOSE CLEANER</div>
 <div class="t2">STRAWBERRY FRESH</div>
-<div class="t3" style="top:212px;font-size:32px">Carpets, floors, surfaces and seats. 1 L.</div>
-<div class="floor"></div>
-<img class="s" style="left:70px;top:520px;width:200px;transform:rotate(25deg);filter:blur(2px) drop-shadow(0 10px 8px rgba(70,0,10,0.4))" src="../../assets/straw/whole.png">
-<img class="s" style="right:50px;top:470px;width:220px;transform:rotate(-30deg) scaleX(-1);filter:blur(1.5px) drop-shadow(0 10px 8px rgba(70,0,10,0.4))" src="../../assets/straw/whole.png">
+<div class="t3">Carpets, floors, surfaces and seats. 1 L.</div>
 <div class="shadow"></div>
 <img class="bottle" src="../../assets/cutout/multipurpose.png">
-<img class="s" style="left:10px;bottom:210px;width:470px;z-index:3" src="../../assets/straw/halved.png">
-<img class="s" style="right:-10px;bottom:190px;width:360px;z-index:3" src="../../assets/straw/cut.png">
-<img class="s" style="left:300px;bottom:170px;width:300px;transform:rotate(-14deg);z-index:4" src="../../assets/straw/whole.png">
+<div class="front"></div>
 <div class="pill">{{ px.single }} <span>Box of 12 {{ px.box }} &middot; WhatsApp {{ b.whatsapp }}</span></div>
 </body></html>
