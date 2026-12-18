@@ -38,6 +38,7 @@ if __name__ == "__main__":
     run("blank_spray.py")
     run("tint_bottle.py")
     run("build_brand.py")
+    run("build_ads.py")
     run("build_video.py")
     posts = sorted((ROOT / "out/posts").glob("*.png"))
     sheet(posts, 5, (480, 480), ROOT / "out/posts-comparison.png")

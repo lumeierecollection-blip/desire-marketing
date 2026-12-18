@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">{% include '_common.j2' %}
+<style>
+body{background:#f7a8c4}
+.dirt{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(110,60,50,0.6),rgba(110,60,50,0.35) 55%,rgba(120,70,60,0) 72%);filter:blur(3px)}
+.wipe{position:absolute;left:-60px;top:990px;width:820px;height:230px;background:#f7a8c4;border-radius:115px;transform:rotate(-10deg);transform-origin:left center;box-shadow:0 0 40px 30px #f7a8c4}
+.t{position:absolute;left:70px;top:150px;font-size:84px;font-weight:700;color:#7a1040;line-height:1.06;letter-spacing:1px;text-transform:uppercase}
+.t2{position:absolute;left:70px;top:480px;font-size:34px;font-weight:500;color:#7a1040;line-height:1.35}
+.b{position:absolute;right:70px;top:360px;height:900px;transform:rotate(-9deg);filter:drop-shadow(-24px 30px 24px rgba(120,20,60,0.35))}
+.cta{left:70px;bottom:50px;font-size:30px;color:#7a1040}
+.cta span{display:block;font-weight:500;letter-spacing:1px;font-size:26px;margin-top:4px}
+</style></head><body>
+<img class="logo" style="left:70px;top:46px;height:84px" src="../../assets/logo-from-label.png">
+<div class="dirt" style="left:50px;top:790px;width:360px;height:240px"></div>
+<div class="dirt" style="left:300px;top:900px;width:300px;height:200px"></div>
+<div class="dirt" style="left:20px;top:1150px;width:260px;height:160px"></div>
+<div class="dirt" style="left:380px;top:1180px;width:260px;height:150px"></div>
+<div class="dirt" style="left:480px;top:720px;width:200px;height:140px"></div>
+<div class="wipe"></div>
+<div class="t">Stains that<br>don't stand<br>a chance</div>
+<div class="t2">Soft Touch trigger spray.<br>One spray, many surfaces.</div>
+<img class="b" src="../../assets/cutout/soft-touch.png">
+<div class="cta">SOFT TOUCH 750 ML &middot; {{ px.single }}<span>WhatsApp {{ b.whatsapp }}</span></div>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">{% include '_common.j2' %}
+<style>
+body{background:linear-gradient(180deg,#0a4fc2 0%,#1767d8 45%,#0b4cb8 100%)}
+.shine{position:absolute;inset:0;background:radial-gradient(ellipse 700px 500px at 30% 28%,rgba(255,255,255,0.18),transparent 70%)}
+.h{position:absolute;left:0;width:1080px;text-align:center;color:#fff}
+.h1{top:196px;font-size:34px;letter-spacing:6px;font-weight:500}
+.h2{top:246px;font-size:78px;font-weight:800;line-height:1.04}
+.h3{top:420px;font-size:29px;font-weight:400;opacity:0.92;line-height:1.35}
+.bub{position:absolute;border-radius:50%;border:10px solid #e9eef8;background:radial-gradient(circle at 35% 30%,#fff,#dbe6f7 70%);box-shadow:0 18px 40px rgba(0,20,70,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#0a3b94;font-weight:700;font-size:34px;line-height:1.15}
+.bub svg{margin-bottom:12px}
+.bottle{position:absolute;right:70px;bottom:120px;height:700px;filter:drop-shadow(0 26px 22px rgba(0,15,60,0.5))}
+.curve{position:absolute;left:0;bottom:0;width:1080px;height:300px}
+.cta{left:60px;bottom:60px;color:#0a3b94;font-size:34px}
+.cta span{font-weight:500;letter-spacing:1px;font-size:26px;display:block;margin-top:6px}
+</style></head><body>
+<div class="shine"></div>
+<img class="logo" style="left:50%;top:60px;transform:translateX(-50%)" src="../../assets/logo-from-label.png">
+<div class="h h1">HOW TO HANDLE</div>
+<div class="h h2">TOUGH OLD STAINS<br>WITH SOFT TOUCH</div>
+<div class="h h3">For floors, surfaces, seats and more,<br>one spray does it all.</div>
+<svg class="curve" viewBox="0 0 1080 300"><path d="M0 120 C300 40 700 200 1080 90 L1080 300 L0 300Z" fill="#fff" opacity="0.96"/></svg>
+<div class="bub" style="left:50px;top:580px;width:350px;height:350px"><svg width="110" height="110" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#fde3e1"/><path d="M48 18 C48 18 28 42 28 56 a20 20 0 0 0 40 0 C68 42 48 18 48 18Z" fill="#e0342f"/></svg>Hard stains</div>
+<div class="bub" style="left:300px;top:850px;width:330px;height:330px"><svg width="104" height="104" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#fde3e1"/><circle cx="48" cy="48" r="26" stroke="#e0342f" stroke-width="6" fill="none"/><path d="M48 32 V48 L60 56" stroke="#e0342f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Old, set-in<br>stains</div>
+<img class="bottle" src="../../assets/cutout/soft-touch.png">
+<div class="cta">ORDER ON WHATSAPP<span>{{ b.whatsapp }} &middot; {{ px.single }} each</span></div>
+</body></html>
