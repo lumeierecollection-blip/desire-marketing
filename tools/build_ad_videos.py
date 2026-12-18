@@ -18,19 +18,9 @@ def cell(sel, frames, dur=LOOP, alt=True, ease="io", **kw):
 
 
 GRID = [
-    cell(".flow", [{"strokeDashoffset": "0px"}, {"strokeDashoffset": "-220px"}], dur=1.1, alt=False, ease="lin"),
-    cell(".flow2", [{"strokeDashoffset": "0px"}, {"strokeDashoffset": "-232px"}], dur=0.8, alt=False, ease="lin"),
-    cell("#stream", [{"strokeWidth": "64px"}, {"strokeWidth": "76px"}], dur=0.9),
-    cell(".k2 .in", [{"scale": 1.0, "translate": "0 0"}, {"scale": 1.18, "translate": "-14px 10px"}]),
-    cell("#shoulder", [{"translate": "0 0", "scale": 1}, {"translate": "0 -40px", "scale": 1.06}]),
     cell("#foam1", [{"translate": "0 0", "scale": 1}, {"translate": "-14px 36px", "scale": 1.08}], dur=3.6),
-    cell("#full", [{"scale": 1.0}, {"scale": 1.1}]),
     cell(".k6 .in", [{"scale": 1.0, "translate": "0 0"}, {"scale": 1.12, "translate": "10px -16px"}]),
-    cell("#logo", [{"translate": "0 0", "scale": 1}, {"translate": "-18px 14px", "scale": 1.1}]),
-    cell(".sponge", [{"rotate": "-20deg", "translate": "-14px 8px"}, {"rotate": "-6deg", "translate": "26px -22px"}], dur=1.2),
-    cell(".glove", [{"translate": "0 0"}, {"translate": "18px -16px"}], dur=1.2),
     cell("#foam2", [{"translate": "0 0", "scale": 1}, {"translate": "20px -44px", "scale": 1.12}], dur=2.4),
-    cell("#badge", [{"translate": "0 0", "scale": 1}, {"translate": "16px -12px", "scale": 1.08}]),
     {"sel": ".pill", "dur": 0.8, "delay": 7.4, "frames": [{"opacity": 0, "translate": "0 40px"}, {"opacity": 1, "translate": "0 0"}], "ease": "out"},
 ]
 
