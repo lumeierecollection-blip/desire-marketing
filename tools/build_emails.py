@@ -10,7 +10,7 @@ LINKS = {
     "whatsapp": "https://wa.me/27823076759",
     "quote": "https://wa.me/27823076759?text=Quotation%20request",
     "enquiry": "https://wa.me/27823076759?text=Individual%20purchase%20enquiry",
-    "facebook": "https://facebook.com/FACEBOOK_PAGE_TBC",
+    "facebook": "https://www.facebook.com/share/1ADKwgRQQB/",
     "instagram": "https://instagram.com/INSTAGRAM_HANDLE_TBC",
     "linkedin": "https://linkedin.com/company/LINKEDIN_PAGE_TBC",
 }
