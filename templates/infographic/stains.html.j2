@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Poppins',sans-serif;background:#d9f0da}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(60,140,70,.16) 2px,transparent 2px),linear-gradient(90deg,rgba(60,140,70,.16) 2px,transparent 2px);background-size:36px 36px}
+.wash{position:absolute;inset:0;background:radial-gradient(ellipse 620px 760px at 50% 62%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),radial-gradient(ellipse 500px 300px at 12% 8%,rgba(255,255,255,.5),rgba(255,255,255,0))}
+.tab{position:absolute;right:0;top:0;width:250px;height:104px;background:#0d0d0d;border-radius:0 0 0 34px;display:flex;align-items:center;justify-content:center}
+.tab img{height:74px;border-radius:14px}
+h1{position:absolute;left:0;width:1080px;text-align:center;line-height:1.05}
+.h1{top:104px;font-size:84px;font-weight:500;color:#101010}
+.h1 .red{display:inline-block;background:#e0342f;color:#fff;font-weight:700;padding:0 18px 6px;margin-left:6px;line-height:1.1}
+.h2{top:206px;font-size:84px;font-weight:500;color:#238a2a}
+.h2 b{font-weight:800}
+.h2 u{text-decoration:none;position:relative}
+.h2 u:after{content:"";position:absolute;left:0;right:0;bottom:10px;height:5px;background:#101010;border-radius:3px}
+.dash{position:absolute;left:62px;top:112px}
+.bottle{position:absolute;left:540px;top:{{ cy }}px;height:{{ bh }}px;transform:translate(-50%,-50%) rotate(-4deg);filter:drop-shadow(0 34px 26px rgba(20,70,30,.38))}
+.floorsh{position:absolute;left:380px;top:1170px;width:300px;height:34px;border-radius:50%;background:rgba(20,70,30,.28);filter:blur(12px)}
+.call{position:absolute;width:290px;text-align:center;font-weight:500;font-size:31px;line-height:1.18;color:#1a1a1a}
+.call svg{display:block;margin:0 auto 10px}
+.call.l{left:40px}.call.r{left:750px}
+.arrows{position:absolute;left:0;top:0}
+.strip{position:absolute;left:50%;transform:translateX(-50%);top:1196px;background:#238a2a;color:#fff;font-weight:700;font-size:32px;letter-spacing:3px;padding:14px 38px;border-radius:50px;white-space:nowrap}
+.foot{position:absolute;left:0;top:1274px;width:1080px;text-align:center;font-weight:600;font-size:25px;letter-spacing:2px;color:#1a3d1d}
+.foot span{opacity:.85;font-weight:500}
+</style></head><body>
+<div class="grid"></div><div class="wash"></div>
+<div class="tab"><img src="../../assets/logo-from-label.png" alt="DESIRE"></div>
+
+<svg class="dash" width="60" height="70" viewBox="0 0 60 70"><g stroke="#101010" stroke-width="4" stroke-linecap="round"><path d="M10 40 L26 4"/><path d="M26 44 L42 18"/><path d="M0 62 L30 62" /></g></svg>
+<h1 class="h1">Tough <span class="red">old stains?</span></h1>
+<h1 class="h2">Meet your <b><u>match!</u></b></h1>
+
+<div class="floorsh"></div>
+<img class="bottle" src="../../assets/cutout/soft-touch.png" alt="DESIRE Soft Touch 750 ml trigger spray">
+
+<svg class="arrows" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none" stroke="#101010" stroke-width="3.5" stroke-dasharray="3 11" stroke-linecap="round">
+  <defs><marker id="ah" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" stroke="#101010" stroke-width="2.6" stroke-dasharray="0" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <path d="M282 560 C340 540 370 560 392 600" marker-end="url(#ah)"/>
+  <path d="M282 818 C330 800 360 810 392 826" marker-end="url(#ah)"/>
+  <path d="M282 1070 C340 1090 380 1070 400 1020" marker-end="url(#ah)"/>
+  <path d="M800 560 C740 540 710 570 690 610" marker-end="url(#ah)"/>
+  <path d="M800 818 C750 800 722 812 690 826" marker-end="url(#ah)"/>
+  <path d="M800 1070 C740 1090 700 1070 680 1020" marker-end="url(#ah)"/>
+</svg>
+
+<div class="call l" style="top:420px">
+  <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#fde3e1"/><path d="M48 18 C48 18 28 42 28 56 a20 20 0 0 0 40 0 C68 42 48 18 48 18Z" fill="#e0342f"/><path d="M38 58 a10 10 0 0 0 8 9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+  Hard<br>stains</div>
+<div class="call l" style="top:678px">
+  <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#fde3e1"/><circle cx="48" cy="48" r="26" stroke="#e0342f" stroke-width="6" fill="none"/><path d="M48 32 V48 L60 56" stroke="#e0342f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  Old, set-in<br>stains</div>
+<div class="call l" style="top:930px">
+  <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#fde3e1"/><path d="M28 30 C42 24 62 34 66 46 C70 60 52 72 38 66 C24 60 20 38 28 30Z" fill="#e0342f"/><circle cx="64" cy="28" r="5" fill="#e0342f"/><circle cx="70" cy="68" r="4" fill="#e0342f"/></svg>
+  Stubborn<br>marks</div>
+
+<div class="call r" style="top:420px">
+  <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#dff2df"/><circle cx="48" cy="48" r="24" stroke="#238a2a" stroke-width="6" fill="none"/><path d="M31 65 L65 31" stroke="#238a2a" stroke-width="6" stroke-linecap="round"/></svg>
+  Bleach-free<br>formula</div>
+<div class="call r" style="top:678px">
+  <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#dff2df"/><path d="M48 70 C30 56 24 46 24 38 a12 12 0 0 1 24 -4 a12 12 0 0 1 24 4 C72 46 66 56 48 70Z" fill="#238a2a"/></svg>
+  Gentle<br>on skin</div>
+<div class="call r" style="top:930px">
+  <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#dff2df"/><g fill="#238a2a"><circle cx="48" cy="48" r="8"/><ellipse cx="48" cy="29" rx="8" ry="12"/><ellipse cx="48" cy="67" rx="8" ry="12"/><ellipse cx="29" cy="48" rx="12" ry="8"/><ellipse cx="67" cy="48" rx="12" ry="8"/></g><circle cx="48" cy="48" r="6" fill="#dff2df"/></svg>
+  A really<br>nice scent</div>
+
+<div class="strip">ONE SPRAY &middot; MANY SURFACES</div>
+<div class="foot">DESIRE SOFT TOUCH &middot; 750 ML &middot; {{ px.single }} &nbsp;<span>WhatsApp {{ b.whatsapp }}</span></div>
+</body></html>
