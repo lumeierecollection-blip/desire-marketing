@@ -3,6 +3,7 @@ import io
 import json
 import urllib.request
 
+import numpy as np
 from PIL import Image, ImageFilter
 from rembg import new_session, remove
 
@@ -21,6 +22,11 @@ if __name__ == "__main__":
         img = img.crop((int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h)))
         cut = remove(img, session=session, post_process_mask=True)
         alpha = cut.getchannel("A").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.0))
+        if s.get("fade_bottom"):
+            a = np.asarray(alpha, dtype="float32")
+            ys = int(a.shape[0] * (1 - s["fade_bottom"]))
+            a[ys:] *= np.linspace(1, 0, a.shape[0] - ys)[:, None]
+            alpha = Image.fromarray(a.astype("uint8"))
         cut.putalpha(alpha)
         cut = cut.crop(alpha.point(lambda a: 255 if a > 8 else 0).getbbox())
         cut.save(out_dir / f"{s['name']}.png")

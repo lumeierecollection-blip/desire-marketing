@@ -1,6 +1,6 @@
 [
   {"name": "eucalyptus", "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYxODA1NzE0LXdpa2ltZWRpYS1pbWFnZS1rb3dibG9rdC5qcGc.jpg",
-   "crop": [0.05, 0.0, 0.95, 0.62], "licence": "CC0", "landing": "https://www.rawpixel.com/image/3283785/free-photo-image-eucalyptus-greenery-plant-home"},
+   "crop": [0.05, 0.0, 0.95, 0.62], "fade_bottom": 0.18, "licence": "CC0", "landing": "https://www.rawpixel.com/image/3283785/free-photo-image-eucalyptus-greenery-plant-home"},
   {"name": "fern", "url": "https://cdn.stocksnap.io/img-thumbs/960w/EJSPTVQTS4.jpg",
    "crop": [0.0, 0.0, 1.0, 1.0], "licence": "CC0", "landing": "https://stocksnap.io/photo/fern-green-EJSPTVQTS4"}
 ]
