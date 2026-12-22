@@ -160,6 +160,9 @@ def test_already_emailed_are_never_asked(db, tmp_path):
     assert import_contacted(db, path) == {"recorded": 0}
     p = db.execute("SELECT * FROM prospects").fetchone()
     assert outreach.can_contact(db, p, "permission") == (False, "already approached")
+    pid, _ = ledger.upsert(db, {"name": "X Prep", "email": "office@other.co.za", "website": "https://www.x.co.za",
+                                "status": "qualified"})
+    assert outreach.can_contact(db, get(db, pid), "permission") == (False, "organisation already approached")
 
 
 @pytest.mark.parametrize("body,intent", [

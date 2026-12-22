@@ -26,6 +26,15 @@ SENDER = catalog["business"]["email"].lower()
 DAILY_LIMIT = 20
 
 
+def approached_organisation(db, addr, website):
+    """One approach per organisation, even when discovery finds a second address."""
+    mine = {addr.rpartition("@")[2], ledger.domain(website)} - ledger.FREEMAIL - ledger.SHARED_HOSTS - {""}
+    theirs = {r["email"].lower().rpartition("@")[2] for r in db.execute(
+        "SELECT q.email FROM history h JOIN prospects q ON q.id = h.prospect_id "
+        "WHERE q.email IS NOT NULL AND (h.kind LIKE 'draft:%' OR h.kind LIKE 'sent:%')")}
+    return bool(mine & theirs)
+
+
 def can_contact(db, p, kind):
     """POPIA s69 gate. Returns (allowed, reason)."""
     addr = (p["email"] or "").lower()
@@ -44,6 +53,8 @@ def can_contact(db, p, kind):
             return False, f"consent is {p['consent']}"
         if kinds & {"draft:permission", "draft:catalogue", "sent:permission", "sent:catalogue"}:
             return False, "already approached"
+        if approached_organisation(db, addr, p["website"]):
+            return False, "organisation already approached"
         if p["status"] != "qualified":
             return False, "not qualified"
     else:
