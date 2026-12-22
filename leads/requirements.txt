@@ -1,0 +1,6 @@
+scrapy>=2.13
+email-validator>=2.2
+jinja2
+markupsafe
+pillow
+pytest
