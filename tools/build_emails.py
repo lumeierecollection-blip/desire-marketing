@@ -28,15 +28,15 @@ THEMES = [
 ]
 
 
-def text_fallback(px, b, prods):
-    lines = [f"{b['name']} - cleaning products", "", "Hello [Recipient name],", "",
-             f"{REASON}", "", f"{BRAND_DESC}", "", "PRODUCTS"]
+def text_fallback(px, b, prods, greeting="Hello [Recipient name],", reason=REASON, basis=BASIS):
+    lines = [f"{b['name']} - cleaning products", "", greeting, "",
+             reason, "", f"{BRAND_DESC}", "", "PRODUCTS"]
     lines += [f"- {p['line']} {p['name']} ({p['format']}, {p['size']}): {p['description']} - {px['single']}" for p in prods]
     lines += ["", "PRICING OPTIONS", f"Single bottle: {px['single']}", f"BOX OF 12 - {px['box']}",
               f"{px['box_unit']} per bottle when purchasing a box of 12. Save {px['save']} compared with individual purchases.",
               f"5 LITRE - {px['litre']} {FIVE_NOTE}", "", f"Request a bulk quote: {LINKS['quote']}", f"Individual purchases: {LINKS['enquiry']}", "",
               f"{b['name']} - {b['address']} - {b['email']} - WhatsApp {b['whatsapp']}",
-              f"{BASIS} To stop receiving messages from us, reply STOP."]
+              f"{basis} To stop receiving messages from us, reply STOP."]
     return "\n".join(lines) + "\n"
 
 
