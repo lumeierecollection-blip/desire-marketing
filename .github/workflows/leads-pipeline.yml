@@ -1,0 +1,105 @@
+name: Prospect pipeline
+# This repository and its logs are public: all program output goes to the private data repo (data/run.log).
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 06:00 SAST
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: Search Google Maps this run
+        type: boolean
+        default: true
+      segments:
+        description: "Comma-separated, blank = all (guesthouse,cleaning,carwash,restaurant,school,gym,salon,spa,hotel,property,vet,venue,office,retail)"
+        default: ""
+      areas:
+        description: "Comma-separated, blank = Pretoria,Centurion"
+        default: ""
+      extra:
+        description: "Extra free-text search, e.g. florists in Sandton"
+        default: ""
+      draft_limit:
+        description: Maximum new drafts (hard cap 20 a day)
+        default: "10"
+permissions:
+  contents: read
+concurrency:
+  group: ledger
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      DB: data/leads.db
+      LOG: data/run.log
+      SEGMENTS: ${{ inputs.segments }}
+      AREAS: ${{ inputs.areas }}
+      EXTRA: ${{ inputs.extra }}
+      DRAFT_LIMIT: ${{ inputs.draft_limit || '10' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lumeierecollection-blip/desire-crm-data
+          token: ${{ secrets.CRM_TOKEN }}
+          path: data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          npm install --no-package-lock
+          pip install -r leads/requirements.txt
+      - name: Record people already contacted
+        run: |
+          exec >"$LOG" 2>&1
+          python -m leads --db "$DB" import-contacted data/contacted.csv
+      - name: Sync Gmail (sent, replies, STOP, bounces)
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          exec >>"$LOG" 2>&1
+          python -m leads --db "$DB" sync
+      - name: Discover
+        if: github.event_name == 'schedule' || inputs.discover
+        run: |
+          exec >>"$LOG" 2>&1
+          work="$RUNNER_TEMP/gmaps"
+          mkdir -p "$work"
+          python -m leads queries --segments "$SEGMENTS" --areas "$AREAS" --extra "$EXTRA" > "$work/queries.txt"
+          docker run --rm -e DISABLE_TELEMETRY=1 -v "$work:/work" \
+            gosom/google-maps-scraper:v1.32.0 -input /work/queries.txt -results /work/results.csv \
+            -depth 1 -c 2 -lang en -exit-on-inactivity 3m > /dev/null 2>&1
+          test -s "$work/results.csv"
+          python -m leads --db "$DB" import "$work/results.csv"
+      - name: Find public contact details
+        run: |
+          exec >>"$LOG" 2>&1
+          python -m leads --db "$DB" enrich --limit 400
+      - name: Score
+        run: |
+          exec >>"$LOG" 2>&1
+          python -m leads --db "$DB" score
+      - name: Prepare Gmail drafts (a person sends them)
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          exec >>"$LOG" 2>&1
+          if [ -z "$GMAIL_APP_PASSWORD" ]; then echo "GMAIL_APP_PASSWORD not set; no drafts"; exit 0; fi
+          python -m leads --db "$DB" drafts --kind catalogue --limit "$DRAFT_LIMIT"
+          python -m leads --db "$DB" drafts --kind permission --limit "$DRAFT_LIMIT"
+      - name: Save report and ledger to the private repo
+        if: always()
+        run: |
+          python -m leads --db "$DB" report --out data/REPORT.md >>"$LOG" 2>&1
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leads.db REPORT.md run.log
+          git diff --cached --quiet || { git commit -q -m "Update ledger" && git pull -q --rebase && git push -q; }
